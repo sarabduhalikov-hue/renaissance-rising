@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#292B2D">
+
+  <title>Renaissance Rising</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <main class="archive">
+
+    <header class="archive-header">
+      <h1>Renaissance Rising</h1>
+      <p>United States · 1923</p>
+    </header>
+
+    <section class="archive-index">
+
+      <div class="archive-row olive">
+        <span class="archive-number">01</span>
+        <button class="archive-tab" data-section="01">
+          Положение об установленном порядке
+        </button>
+      </div>
+
+      <div class="archive-row blue">
+        <span class="archive-number">02</span>
+        <button class="archive-tab" data-section="02">
+          Сведения о зверолюдском населении
+        </button>
+      </div>
+
+      <div class="archive-row burgundy">
+        <span class="archive-number">03</span>
+        <button class="archive-tab" data-section="03">
+          Общественные организации
+        </button>
+      </div>
+
+      <div class="archive-row paper">
+        <span class="archive-number">04</span>
+        <button class="archive-tab" data-section="04">
+          Регистрационно-учётные документы
+        </button>
+      </div>
+
+      <div class="archive-row tobacco">
+        <span class="archive-number">05</span>
+        <button class="archive-tab" data-section="05">
+          Справочные материалы
+        </button>
+      </div>
+
+      <div class="archive-row graphite">
+        <span class="archive-number">06</span>
+        <button class="archive-tab" data-section="06">
+          Административный отдел
+        </button>
+      </div>
+
+    </section>
+
+    <footer class="archive-footer">
+      <span>R.R. — CENTRAL ARCHIVE</span>
+      <button id="account-button">
+        ЛИЧНЫЙ КАБИНЕТ ↗
+      </button>
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
