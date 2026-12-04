@@ -141,6 +141,12 @@ button {
     filter: brightness(.94);
 }
 
+.file-spine.expanded {
+    height: 84px;
+    flex-basis: 84px;
+    filter: brightness(1.06);
+}
+
 .file-spine:focus-visible,
 button:focus-visible {
     outline: 2px solid currentColor;
@@ -212,6 +218,51 @@ button:focus-visible {
     --spine-color: var(--charcoal);
     --tab-left: 31%;
     --tab-width: 34%;
+}
+
+/* ВЫЕЗЖАЮЩАЯ ПАПКА С ДОКУМЕНТАМИ */
+.folder-drawer {
+    padding: 20px clamp(18px, 4vw, 36px) 26px;
+    background: #292521;
+    color: #E8DDC5;
+    border-bottom: 1px solid rgba(232, 221, 197, .18);
+    box-shadow: inset 0 12px 20px rgba(0, 0, 0, .16);
+}
+
+.folder-drawer[hidden] {
+    display: none;
+}
+
+.drawer-enter {
+    animation: drawer-open 260ms ease both;
+}
+
+.drawer-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 14px;
+    color: #A69B87;
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.drawer-close {
+    border: 0;
+    padding: 5px 0 5px 10px;
+    background: transparent;
+    color: #A69B87;
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.drawer-documents {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
 }
 
 /* НИЖНЯЯ ПАНЕЛЬ */
@@ -345,14 +396,13 @@ button:focus-visible {
 }
 
 @keyframes page-appear {
-    from {
-        opacity: 0;
-        transform: translateY(7px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(7px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes drawer-open {
+    from { opacity: 0; clip-path: inset(0 0 100% 0); transform: translateY(-7px); }
+    to { opacity: 1; clip-path: inset(0 0 0 0); transform: translateY(0); }
 }
 
 /* МОБИЛЬНАЯ ВЕРСИЯ */
