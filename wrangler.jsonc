@@ -1,7 +1,7 @@
 
 {
   "$schema": "https://developers.cloudflare.com/workers/wrangler/config-schema.json",
-  "name": "roleplay-site",
+  "name": "renaissance-rising",
   "compatibility_date": "2026-12-04",
   "assets": {
     "directory": "./"
