@@ -1,4 +1,3 @@
-
 /* =================================
    RENAISSANCE RISING
    CENTRAL INFORMATION ARCHIVE
@@ -13,8 +12,9 @@
     --tobacco: #594638;
     --cream: #E8DDC5;
     --ink: #211D1B;
-    --muted: #A69B87;
+    --muted: #82796D;
     --line: rgba(232, 221, 197, 0.2);
+    --linen: #E4DDCF;
 }
 
 * {
@@ -28,7 +28,6 @@ body {
     background: var(--charcoal);
     color: var(--cream);
     font-family: Georgia, "Times New Roman", serif;
-    padding: 36px 20px;
 }
 
 button {
@@ -42,16 +41,34 @@ button {
     margin: 0 auto;
 }
 
-/* ГЛАВНАЯ СТРАНИЦА */
+/* ГЛАВНАЯ: БУМАЖНАЯ ШАПКА */
+#home-page {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    overflow: hidden;
+    background-color: var(--linen);
+    color: var(--ink);
+    background-image:
+        radial-gradient(ellipse at 20% 15%, rgba(255,255,255,.22), transparent 48%),
+        repeating-linear-gradient(0deg, rgba(91,75,56,.025) 0, rgba(91,75,56,.025) 1px, transparent 1px, transparent 3px),
+        repeating-linear-gradient(90deg, rgba(91,75,56,.018) 0, rgba(91,75,56,.018) 1px, transparent 1px, transparent 4px);
+}
 
 .archive-heading {
+    min-height: 410px;
+    padding: 72px 24px 150px;
     text-align: center;
-    margin: 20px auto 48px;
-    max-width: 700px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.archive-heading .eyebrow {
+    color: #756B60;
 }
 
 .eyebrow {
-    color: var(--muted);
     font-family: Arial, sans-serif;
     font-size: 10px;
     letter-spacing: 3px;
@@ -60,115 +77,157 @@ button {
 }
 
 .archive-heading h1 {
-    margin: 22px 0 12px;
-    font-size: clamp(21px, 4vw, 34px);
+    max-width: 760px;
+    margin: 30px 0 14px;
+    font-size: clamp(24px, 4.5vw, 43px);
     font-weight: normal;
-    line-height: 1.3;
-    letter-spacing: 1.5px;
+    line-height: 1.18;
+    letter-spacing: .4px;
 }
 
 .subtitle {
-    color: var(--muted);
-    font-size: 15px;
-    font-style: italic;
+    color: #665E55;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    letter-spacing: 1px;
 }
 
-/* АРХИВНЫЕ ПАПКИ */
-
+/* ЦВЕТНЫЕ КОРЕШКИ */
 .file-index {
     display: flex;
     flex-direction: column;
-    gap: 9px;
     width: 100%;
-    max-width: 760px;
-    margin: 0 auto;
-    padding: 22px 18px;
-    background: #222426;
-    border: 1px solid rgba(232, 221, 197, 0.12);
-    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.25);
+    margin: 0;
+    padding: 0;
+    background: #1D1A18;
 }
 
 .file-spine {
+    --spine-color: #555B48;
     position: relative;
+    isolation: isolate;
     display: flex;
     align-items: center;
-    gap: 20px;
     width: 100%;
-    min-height: 72px;
-    padding: 16px 24px;
-    border: none;
-    border-left: 7px solid rgba(0, 0, 0, 0.25);
-    color: var(--cream);
+    height: 122px;
+    flex: 0 0 122px;
+    padding: 35px 36px 12px;
+    border: 0;
+    border-radius: 0;
+    background: var(--spine-color);
+    color: #F0E8DC;
     text-align: left;
-    transition:
-        transform 180ms ease,
-        filter 180ms ease,
-        box-shadow 180ms ease;
+    transition: filter 180ms ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.file-spine::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: -62px;
+    left: var(--tab-left, 10%);
+    width: var(--tab-width, 34%);
+    height: 64px;
+    border-radius: 22px 22px 0 0;
+    background: var(--spine-color);
 }
 
 .file-spine:hover {
-    transform: translateX(7px);
     filter: brightness(1.12);
-    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.2);
+}
+
+.file-spine:active {
+    filter: brightness(.94);
 }
 
 .file-spine:focus-visible,
 button:focus-visible {
-    outline: 2px solid var(--cream);
-    outline-offset: 4px;
+    outline: 2px solid currentColor;
+    outline-offset: -5px;
+}
+
+.file-tab {
+    position: absolute;
+    top: -43px;
+    left: var(--tab-left, 10%);
+    width: var(--tab-width, 34%);
+    padding: 0 10px;
+    color: inherit;
+    font-family: Arial, sans-serif;
+    font-size: clamp(11px, 1.7vw, 15px);
+    font-weight: normal;
+    line-height: 1.25;
+    text-align: center;
+    letter-spacing: .2px;
 }
 
 .file-number {
-    font-family: Arial, sans-serif;
-    font-size: 12px;
-    letter-spacing: 2px;
-    opacity: 0.75;
+    display: none;
 }
 
-.file-title {
-    font-size: clamp(12px, 2.2vw, 16px);
-    letter-spacing: 1px;
-    line-height: 1.5;
+.file-code {
+    color: rgba(255, 255, 255, .66);
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    letter-spacing: .3px;
 }
 
 .olive {
-    background: var(--olive);
+    --spine-color: var(--olive);
+    --tab-left: 10%;
+    --tab-width: 34%;
 }
 
 .blue {
-    background: var(--blue);
+    --spine-color: var(--blue);
+    --tab-left: 49%;
+    --tab-width: 34%;
 }
 
 .burgundy {
-    background: var(--burgundy);
+    --spine-color: var(--burgundy);
+    --tab-left: 36%;
+    --tab-width: 34%;
 }
 
 .paper {
-    background: var(--paper);
+    --spine-color: var(--paper);
     color: var(--ink);
+    --tab-left: 62%;
+    --tab-width: 34%;
+}
+
+.paper .file-code {
+    color: rgba(33, 29, 27, .65);
 }
 
 .tobacco {
-    background: var(--tobacco);
+    --spine-color: var(--tobacco);
+    --tab-left: 9%;
+    --tab-width: 34%;
 }
 
 .graphite {
-    background: #444548;
+    --spine-color: var(--charcoal);
+    --tab-left: 31%;
+    --tab-width: 34%;
 }
 
 /* НИЖНЯЯ ПАНЕЛЬ */
-
 .archive-footer {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 20px;
-    max-width: 760px;
-    margin: 28px auto 0;
+    min-height: 110px;
+    padding: 26px max(24px, calc((100vw - 760px) / 2));
+    background: #1D1A18;
+    color: var(--cream);
 }
 
 .archive-mark {
-    color: var(--muted);
+    color: #A69B87;
     font-family: Arial, sans-serif;
     font-size: 9px;
     letter-spacing: 2px;
@@ -192,9 +251,9 @@ button:focus-visible {
 }
 
 /* ВНУТРЕННИЕ СТРАНИЦЫ */
-
-.page {
-    animation: page-appear 250ms ease;
+.page:not(#home-page) {
+    min-height: 100vh;
+    padding: 36px 20px;
 }
 
 .page[hidden] {
@@ -211,6 +270,10 @@ button:focus-visible {
     border-bottom: 1px solid var(--line);
 }
 
+.section-heading .eyebrow {
+    color: #A69B87;
+}
+
 .section-heading h2,
 .document-heading h2 {
     margin-top: 12px;
@@ -220,7 +283,6 @@ button:focus-visible {
 }
 
 /* СПИСОК ДОКУМЕНТОВ */
-
 .document-list {
     display: flex;
     flex-direction: column;
@@ -250,11 +312,10 @@ button:focus-visible {
 }
 
 .document-arrow {
-    color: var(--muted);
+    color: #A69B87;
 }
 
 /* ЛИСТ ДОКУМЕНТА */
-
 .document-sheet {
     min-height: 420px;
     padding: clamp(24px, 5vw, 55px);
@@ -279,13 +340,15 @@ button:focus-visible {
 }
 
 /* АНИМАЦИЯ */
+.page {
+    animation: page-appear 250ms ease;
+}
 
 @keyframes page-appear {
     from {
         opacity: 0;
         transform: translateY(7px);
     }
-
     to {
         opacity: 1;
         transform: translateY(0);
@@ -293,37 +356,66 @@ button:focus-visible {
 }
 
 /* МОБИЛЬНАЯ ВЕРСИЯ */
-
 @media (max-width: 600px) {
-    body {
-        padding: 24px 14px;
-    }
-
     .archive-heading {
-        margin: 15px auto 32px;
+        min-height: 350px;
+        padding: 62px 22px 130px;
     }
 
-    .file-index {
-        padding: 13px 10px;
-        gap: 7px;
+    .archive-heading h1 {
+        margin-top: 25px;
+        font-size: clamp(23px, 7vw, 32px);
+    }
+
+    .subtitle {
+        font-size: 12px;
     }
 
     .file-spine {
-        min-height: 65px;
-        padding: 13px 14px;
-        gap: 13px;
+        height: 112px;
+        flex-basis: 112px;
+        padding: 34px 22px 10px;
     }
 
-    .file-title {
-        letter-spacing: 0.5px;
+    .file-spine::before {
+        top: -56px;
+        height: 58px;
+        border-radius: 17px 17px 0 0;
+    }
+
+    .file-tab {
+        top: -39px;
+        font-size: 10px;
+        line-height: 1.2;
+    }
+
+    .file-code {
+        font-size: 10px;
     }
 
     .archive-footer {
         align-items: flex-start;
         flex-direction: column;
+        justify-content: center;
+        min-height: 125px;
+        padding: 25px 22px;
+    }
+
+    .page:not(#home-page) {
+        padding: 24px 14px;
     }
 
     .document-link {
         padding: 16px 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
     }
 }
