@@ -2,80 +2,159 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#292B2D">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#292B2D">
 
-  <title>Renaissance Rising</title>
+    <title>Renaissance Rising — Центральный архив</title>
 
-  <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-  <main class="archive">
+    <main class="app-shell">
 
-    <header class="archive-header">
-      <h1>Renaissance Rising</h1>
-      <p>United States · 1923</p>
-    </header>
+        <!-- ГЛАВНАЯ СТРАНИЦА -->
 
-    <section class="archive-index">
+        <section id="home-page" class="page active">
 
-      <div class="archive-row olive">
-        <span class="archive-number">01</span>
-        <button class="archive-tab" data-section="01">
-          Положение об установленном порядке
-        </button>
-      </div>
+            <header class="archive-heading">
 
-      <div class="archive-row blue">
-        <span class="archive-number">02</span>
-        <button class="archive-tab" data-section="02">
-          Сведения о зверолюдском населении
-        </button>
-      </div>
+                <p class="eyebrow">
+                    RENAISSANCE RISING · 1923
+                </p>
 
-      <div class="archive-row burgundy">
-        <span class="archive-number">03</span>
-        <button class="archive-tab" data-section="03">
-          Общественные организации
-        </button>
-      </div>
+                <h1>
+                    ЦЕНТРАЛЬНОЕ ИНФОРМАЦИОННОЕ УПРАВЛЕНИЕ
+                </h1>
 
-      <div class="archive-row paper">
-        <span class="archive-number">04</span>
-        <button class="archive-tab" data-section="04">
-          Регистрационно-учётные документы
-        </button>
-      </div>
+                <p class="subtitle">
+                    Указатель ведомственных материалов
+                </p>
 
-      <div class="archive-row tobacco">
-        <span class="archive-number">05</span>
-        <button class="archive-tab" data-section="05">
-          Справочные материалы
-        </button>
-      </div>
+            </header>
 
-      <div class="archive-row graphite">
-        <span class="archive-number">06</span>
-        <button class="archive-tab" data-section="06">
-          Административный отдел
-        </button>
-      </div>
 
-    </section>
+            <!-- АРХИВНЫЕ РАЗДЕЛЫ -->
 
-    <footer class="archive-footer">
-      <span>R.R. — CENTRAL ARCHIVE</span>
-      <button id="account-button">
-        ЛИЧНЫЙ КАБИНЕТ ↗
-      </button>
-    </footer>
+            <nav class="file-index" aria-label="Архивные разделы">
 
-  </main>
+                <button class="file-spine olive" data-section="01">
+                    <span class="file-number">01</span>
+                    <span class="file-title">УСТАНОВЛЕННЫЙ ПОРЯДОК</span>
+                </button>
 
-  <script src="script.js"></script>
+                <button class="file-spine blue" data-section="02">
+                    <span class="file-number">02</span>
+                    <span class="file-title">ЗВЕРОЛЮДСКОЕ НАСЕЛЕНИЕ</span>
+                </button>
+
+                <button class="file-spine burgundy" data-section="03">
+                    <span class="file-number">03</span>
+                    <span class="file-title">ОБЩЕСТВЕННЫЕ ОРГАНИЗАЦИИ</span>
+                </button>
+
+                <button class="file-spine paper" data-section="04">
+                    <span class="file-number">04</span>
+                    <span class="file-title">УЧЁТ И РЕГИСТРАЦИЯ</span>
+                </button>
+
+                <button class="file-spine tobacco" data-section="05">
+                    <span class="file-number">05</span>
+                    <span class="file-title">СПРАВОЧНЫЙ ОТДЕЛ</span>
+                </button>
+
+                <button class="file-spine graphite" data-section="06">
+                    <span class="file-number">06</span>
+                    <span class="file-title">АДМИНИСТРАТИВНОЕ УПРАВЛЕНИЕ</span>
+                </button>
+
+            </nav>
+
+
+            <!-- НИЖНЯЯ ПАНЕЛЬ -->
+
+            <footer class="archive-footer">
+
+                <span class="archive-mark">
+                    R.R. — CENTRAL ARCHIVE
+                </span>
+
+                <button id="account-button">
+                    ЛИЧНЫЙ КАБИНЕТ
+                </button>
+
+            </footer>
+
+        </section>
+
+
+        <!-- СТРАНИЦА РАЗДЕЛА -->
+
+        <section id="section-page" class="page" hidden>
+
+            <button class="back-button" id="back-home">
+                ← ВЕРНУТЬСЯ К УКАЗАТЕЛЮ
+            </button>
+
+            <header class="section-heading">
+                <p class="eyebrow" id="section-number"></p>
+                <h2 id="section-title"></h2>
+            </header>
+
+            <nav id="document-list" class="document-list">
+            </nav>
+
+        </section>
+
+
+        <!-- ПРОСМОТР ДОКУМЕНТА -->
+
+        <section id="document-page" class="page" hidden>
+
+            <button class="back-button" id="back-section">
+                ← ВЕРНУТЬСЯ К РАЗДЕЛУ
+            </button>
+
+            <article class="document-sheet">
+
+                <header class="document-heading">
+                    <p class="eyebrow" id="document-category"></p>
+                    <h2 id="document-title"></h2>
+                </header>
+
+                <div id="document-content" class="document-content">
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- ЛИЧНЫЙ КАБИНЕТ -->
+
+        <section id="account-page" class="page" hidden>
+
+            <button class="back-button" id="back-account">
+                ← ВЕРНУТЬСЯ К УКАЗАТЕЛЮ
+            </button>
+
+            <header class="section-heading">
+                <p class="eyebrow">R.R. — PERSONAL FILE</p>
+                <h2>ЛИЧНЫЙ КАБИНЕТ</h2>
+            </header>
+
+            <div id="account-content">
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="script.js"></script>
 
 </body>
 </html>
+
