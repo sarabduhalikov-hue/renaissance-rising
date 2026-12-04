@@ -1,160 +1,102 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#292B2D">
-
+    <meta name="theme-color" content="#E4DDCF">
     <title>Renaissance Rising — Центральный архив</title>
-
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-
     <main class="app-shell">
 
         <!-- ГЛАВНАЯ СТРАНИЦА -->
-
         <section id="home-page" class="page active">
-
             <header class="archive-heading">
-
-                <p class="eyebrow">
-                    RENAISSANCE RISING · 1923
-                </p>
-
-                <h1>
-                    ЦЕНТРАЛЬНОЕ ИНФОРМАЦИОННОЕ УПРАВЛЕНИЕ
-                </h1>
-
-                <p class="subtitle">
-                    Указатель ведомственных материалов
-                </p>
-
+                <p class="eyebrow">RENAISSANCE RISING · 1923</p>
+                <h1>ЦЕНТРАЛЬНОЕ ИНФОРМАЦИОННОЕ УПРАВЛЕНИЕ</h1>
+                <p class="subtitle">Указатель ведомственных материалов</p>
             </header>
 
-
             <!-- АРХИВНЫЕ РАЗДЕЛЫ -->
-
             <nav class="file-index" aria-label="Архивные разделы">
-
-                <button class="file-spine olive" data-section="01">
+                <button class="file-spine olive" data-section="01" aria-label="Раздел 01: Установленный порядок">
+                    <span class="file-tab">УСТАНОВЛЕННЫЙ ПОРЯДОК</span>
                     <span class="file-number">01</span>
-                    <span class="file-title">УСТАНОВЛЕННЫЙ ПОРЯДОК</span>
+                    <span class="file-code">#555B48</span>
                 </button>
 
-                <button class="file-spine blue" data-section="02">
+                <button class="file-spine blue" data-section="02" aria-label="Раздел 02: Зверолюдское население">
+                    <span class="file-tab">ЗВЕРОЛЮДСКОЕ НАСЕЛЕНИЕ</span>
                     <span class="file-number">02</span>
-                    <span class="file-title">ЗВЕРОЛЮДСКОЕ НАСЕЛЕНИЕ</span>
+                    <span class="file-code">#526779</span>
                 </button>
 
-                <button class="file-spine burgundy" data-section="03">
+                <button class="file-spine burgundy" data-section="03" aria-label="Раздел 03: Общественные организации">
+                    <span class="file-tab">ОБЩЕСТВЕННЫЕ ОРГАНИЗАЦИИ</span>
                     <span class="file-number">03</span>
-                    <span class="file-title">ОБЩЕСТВЕННЫЕ ОРГАНИЗАЦИИ</span>
+                    <span class="file-code">#71383A</span>
                 </button>
 
-                <button class="file-spine paper" data-section="04">
+                <button class="file-spine paper" data-section="04" aria-label="Раздел 04: Учёт и регистрация">
+                    <span class="file-tab">УЧЁТ И РЕГИСТРАЦИЯ</span>
                     <span class="file-number">04</span>
-                    <span class="file-title">УЧЁТ И РЕГИСТРАЦИЯ</span>
+                    <span class="file-code">#B9AA8D</span>
                 </button>
 
-                <button class="file-spine tobacco" data-section="05">
+                <button class="file-spine tobacco" data-section="05" aria-label="Раздел 05: Справочный отдел">
+                    <span class="file-tab">СПРАВОЧНЫЙ ОТДЕЛ</span>
                     <span class="file-number">05</span>
-                    <span class="file-title">СПРАВОЧНЫЙ ОТДЕЛ</span>
+                    <span class="file-code">#594638</span>
                 </button>
 
-                <button class="file-spine graphite" data-section="06">
+                <button class="file-spine graphite" data-section="06" aria-label="Раздел 06: Административное управление">
+                    <span class="file-tab">АДМИНИСТРАТИВНОЕ УПРАВЛЕНИЕ</span>
                     <span class="file-number">06</span>
-                    <span class="file-title">АДМИНИСТРАТИВНОЕ УПРАВЛЕНИЕ</span>
+                    <span class="file-code">#292B2D</span>
                 </button>
-
             </nav>
 
-
             <!-- НИЖНЯЯ ПАНЕЛЬ -->
-
             <footer class="archive-footer">
-
-                <span class="archive-mark">
-                    R.R. — CENTRAL ARCHIVE
-                </span>
-
-                <button id="account-button">
-                    ЛИЧНЫЙ КАБИНЕТ
-                </button>
-
+                <span class="archive-mark">R.R. — CENTRAL ARCHIVE</span>
+                <button id="account-button">ЛИЧНЫЙ КАБИНЕТ</button>
             </footer>
-
         </section>
 
-
         <!-- СТРАНИЦА РАЗДЕЛА -->
-
         <section id="section-page" class="page" hidden>
-
-            <button class="back-button" id="back-home">
-                ← ВЕРНУТЬСЯ К УКАЗАТЕЛЮ
-            </button>
-
+            <button class="back-button" id="back-home">← ВЕРНУТЬСЯ К УКАЗАТЕЛЮ</button>
             <header class="section-heading">
                 <p class="eyebrow" id="section-number"></p>
                 <h2 id="section-title"></h2>
             </header>
-
-            <nav id="document-list" class="document-list">
-            </nav>
-
+            <nav id="document-list" class="document-list"></nav>
         </section>
 
-
         <!-- ПРОСМОТР ДОКУМЕНТА -->
-
         <section id="document-page" class="page" hidden>
-
-            <button class="back-button" id="back-section">
-                ← ВЕРНУТЬСЯ К РАЗДЕЛУ
-            </button>
-
+            <button class="back-button" id="back-section">← ВЕРНУТЬСЯ К РАЗДЕЛУ</button>
             <article class="document-sheet">
-
                 <header class="document-heading">
                     <p class="eyebrow" id="document-category"></p>
                     <h2 id="document-title"></h2>
                 </header>
-
-                <div id="document-content" class="document-content">
-                </div>
-
+                <div id="document-content" class="document-content"></div>
             </article>
-
         </section>
 
-
         <!-- ЛИЧНЫЙ КАБИНЕТ -->
-
         <section id="account-page" class="page" hidden>
-
-            <button class="back-button" id="back-account">
-                ← ВЕРНУТЬСЯ К УКАЗАТЕЛЮ
-            </button>
-
+            <button class="back-button" id="back-account">← ВЕРНУТЬСЯ К УКАЗАТЕЛЮ</button>
             <header class="section-heading">
                 <p class="eyebrow">R.R. — PERSONAL FILE</p>
                 <h2>ЛИЧНЫЙ КАБИНЕТ</h2>
             </header>
-
-            <div id="account-content">
-            </div>
-
+            <div id="account-content"></div>
         </section>
-
     </main>
-
-
     <script src="script.js"></script>
-
 </body>
 </html>
 
