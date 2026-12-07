@@ -79,17 +79,26 @@ button { font: inherit; cursor: pointer; }
 .folder-layer[data-section="05"] .folder-tail { background: #1D1917; }
 .file-index[data-open] .folder-layer.is-open .folder-tail { height: var(--open-shift); }
 
+/* Подпись является частью СВОЕЙ папки: она остаётся на выступе,
+   даже когда соседние слои сдвигаются вниз. */
 .folder-label {
-  position: absolute; z-index: 12; transform: translate(-50%, -50%);
+  position: absolute;
+  z-index: 8;
+  top: 23.3%;
+  transform: translate(-50%, -50%);
   font: 600 clamp(8px, 1.65vw, 13px)/1.2 Arial, sans-serif;
-  letter-spacing: clamp(.5px, .16vw, 1.4px); text-align: center; white-space: nowrap;
-  pointer-events: none; color: #F0E8DC; text-shadow: 0 1px 2px #0005;
+  letter-spacing: clamp(.5px, .16vw, 1.4px);
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+  color: #F0E8DC;
+  text-shadow: 0 1px 2px #0005;
 }
-.label-01 { left: 26%; top: 37.7%; }
-.label-02 { left: 65%; top: 44.5%; }
-.label-03 { left: 51%; top: 52.4%; }
-.label-04 { left: 77%; top: 60.2%; color: #29231F; text-shadow: none; }
-.label-05 { left: 43%; top: 67.8%; }
+.label-01 { left: 26%; }
+.label-02 { left: 65%; }
+.label-03 { left: 51%; }
+.label-04 { left: 77%; color: #29231F; text-shadow: none; }
+.label-05 { left: 43%; }
 
 /* Контент находится ВНУТРИ цветного тела выбранной папки. */
 .folder-content {
@@ -105,10 +114,10 @@ button { font: inherit; cursor: pointer; }
 .folder-layer[data-section="04"] .folder-content { color: #29231F; }
 .folder-content-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; padding-bottom: 17px; border-bottom: 1px solid currentColor; border-color: color-mix(in srgb, currentColor 30%, transparent); }
 .folder-content-kicker { font: 9px/1.5 Arial, sans-serif; letter-spacing: 2px; opacity: .72; }
-.folder-content-title { margin-top: 7px; font-size: clamp(19px, 4.5vw, 29px); font-weight: normal; line-height: 1.2; }
-.folder-close { flex: 0 0 auto; padding: 6px 0; border: 0; background: transparent; color: inherit; font: 9px Arial, sans-serif; letter-spacing: 1px; }
+.folder-content-title { margin-top: 7px; overflow-wrap: anywhere; font-size: clamp(19px, 4.5vw, 29px); font-weight: normal; line-height: 1.2; }
+.folder-close { flex: 0 0 auto; white-space: nowrap; padding: 6px 0; border: 0; background: transparent; color: inherit; font: 9px Arial, sans-serif; letter-spacing: 1px; }
 .folder-documents { display: flex; flex-direction: column; padding-top: 12px; }
-.document-link { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; padding: 16px 3px; border: 0; border-bottom: 1px solid color-mix(in srgb, currentColor 25%, transparent); background: transparent; color: inherit; text-align: left; font-size: clamp(17px, 4vw, 23px); line-height: 1.35; }
+.document-link { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; min-height: 72px; padding: 16px 3px; border: 0; border-bottom: 1px solid color-mix(in srgb, currentColor 25%, transparent); background: transparent; color: inherit; text-align: left; font-size: clamp(17px, 4vw, 23px); line-height: 1.35; }
 .document-link:active, .document-link.selected { background: color-mix(in srgb, currentColor 8%, transparent); }
 .document-arrow { flex: 0 0 auto; opacity: .7; font: 20px Arial, sans-serif; }
 .inline-document { margin-top: 17px; padding: 17px 3px 12px; border-top: 1px solid color-mix(in srgb, currentColor 32%, transparent); animation: content-in 220ms ease both; }
@@ -129,32 +138,11 @@ button { font: inherit; cursor: pointer; }
   .archive-heading { padding: 52px 20px 0; }
   .archive-heading h1 { margin-top: 22px; font-size: clamp(22px, 6.5vw, 31px); }
   .subtitle { font-size: 11px; }
-  .folder-label { font-size: clamp(7px, 1.65vw, 11px); }
+  .folder-label { font-size: clamp(8px, 1.65vw, 11px); }
+  .folder-content-head { gap: 10px; }
+  .folder-close { font-size: 8px; }
   .folder-content { top: 57.5%; padding-top: 17px; }
   .archive-footer { align-items: flex-start; flex-direction: column; justify-content: center; min-height: 125px; padding: 25px 22px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
 
-/* Подписи на папках, которые сдвинулись вместе со стопкой. */
-.file-index[data-open="01"] .label-02,
-.file-index[data-open="01"] .label-03,
-.file-index[data-open="01"] .label-04,
-.file-index[data-open="01"] .label-05,
-.file-index[data-open="02"] .label-03,
-.file-index[data-open="02"] .label-04,
-.file-index[data-open="02"] .label-05,
-.file-index[data-open="03"] .label-04,
-.file-index[data-open="03"] .label-05,
-.file-index[data-open="04"] .label-05 {
-  top: calc(var(--label-original-top, 0%) + var(--open-shift));
-}
-.file-index[data-open="01"] .label-02 { --label-original-top: 44.5%; }
-.file-index[data-open="01"] .label-03,
-.file-index[data-open="02"] .label-03 { --label-original-top: 52.4%; }
-.file-index[data-open="01"] .label-04,
-.file-index[data-open="02"] .label-04,
-.file-index[data-open="03"] .label-04 { --label-original-top: 60.2%; }
-.file-index[data-open="01"] .label-05,
-.file-index[data-open="02"] .label-05,
-.file-index[data-open="03"] .label-05,
-.file-index[data-open="04"] .label-05 { --label-original-top: 67.8%; }
