@@ -12,74 +12,66 @@
 
         <!-- ГЛАВНАЯ СТРАНИЦА -->
         <section id="home-page" class="page active">
-            <header class="archive-heading">
-                <p class="eyebrow">RENAISSANCE RISING · 1923</p>
-                <h1>ЦЕНТРАЛЬНОЕ ИНФОРМАЦИОННОЕ УПРАВЛЕНИЕ</h1>
-                <p class="subtitle">Указатель ведомственных материалов</p>
-            </header>
+            <div class="archive-cover">
 
-            <!-- АРХИВНЫЕ РАЗДЕЛЫ -->
-            <nav class="file-index" aria-label="Архивные разделы">
-                <button class="file-spine olive" data-section="01" aria-label="Раздел 01: Установленный порядок">
-                    <span class="file-tab">УСТАНОВЛЕННЫЙ ПОРЯДОК</span>
-                    <span class="file-number">01</span>
-                    <span class="file-code">#555B48</span>
-                </button>
+                <header class="archive-heading">
+                    <p class="eyebrow">RENAISSANCE RISING · 1923</p>
+                    <h1>ЦЕНТРАЛЬНОЕ ИНФОРМАЦИОННОЕ УПРАВЛЕНИЕ</h1>
+                    <p class="subtitle">Указатель ведомственных материалов</p>
+                </header>
 
-                <button class="file-spine blue" data-section="02" aria-label="Раздел 02: Зверолюдское население">
-                    <span class="file-tab">ЗВЕРОЛЮДСКОЕ НАСЕЛЕНИЕ</span>
-                    <span class="file-number">02</span>
-                    <span class="file-code">#526779</span>
-                </button>
+                <!-- ПЯТЬ СЛОЁВ ПАПОК. ПОРЯДОК: ЗАДНЯЯ → ПЕРЕДНЯЯ -->
+                <nav id="folder-stack" class="file-index" aria-label="Архивные разделы">
 
-                <button class="file-spine burgundy" data-section="03" aria-label="Раздел 03: Общественные организации">
-                    <span class="file-tab">ОБЩЕСТВЕННЫЕ ОРГАНИЗАЦИИ</span>
-                    <span class="file-number">03</span>
-                    <span class="file-code">#71383A</span>
-                </button>
+                    <button class="file-spine" data-section="01"
+                        aria-label="Раздел 01: Установленный порядок">
+                        <img src="images/Untitled33_20261204233040.png"
+                             alt="" draggable="false">
+                    </button>
 
-                <button class="file-spine paper" data-section="04" aria-label="Раздел 04: Учёт и регистрация">
-                    <span class="file-tab">УЧЁТ И РЕГИСТРАЦИЯ</span>
-                    <span class="file-number">04</span>
-                    <span class="file-code">#B9AA8D</span>
-                </button>
+                    <button class="file-spine" data-section="02"
+                        aria-label="Раздел 02: Общественные организации">
+                        <img src="images/Untitled33_20261204233042.png"
+                             alt="" draggable="false">
+                    </button>
 
-                <button class="file-spine tobacco" data-section="05" aria-label="Раздел 05: Справочный отдел">
-                    <span class="file-tab">СПРАВОЧНЫЙ ОТДЕЛ</span>
-                    <span class="file-number">05</span>
-                    <span class="file-code">#594638</span>
-                </button>
+                    <button class="file-spine" data-section="03"
+                        aria-label="Раздел 03: Учёт и регистрация">
+                        <img src="images/Untitled33_20261204233044.png"
+                             alt="" draggable="false">
+                    </button>
 
-                <button class="file-spine graphite" data-section="06" aria-label="Раздел 06: Административное управление">
-                    <span class="file-tab">АДМИНИСТРАТИВНОЕ УПРАВЛЕНИЕ</span>
-                    <span class="file-number">06</span>
-                    <span class="file-code">#292B2D</span>
-                </button>
-            </nav>
+                    <button class="file-spine" data-section="04"
+                        aria-label="Раздел 04: Справочный отдел">
+                        <img src="images/Untitled33_20261204233046.png"
+                             alt="" draggable="false">
+                    </button>
 
-            <!-- ВЫЕЗЖАЮЩАЯ ПАПКА С ДОКУМЕНТАМИ -->
+                    <button class="file-spine" data-section="05"
+                        aria-label="Раздел 05: Административное управление">
+                        <img src="images/Untitled33_20261204233049.png"
+                             alt="" draggable="false">
+                    </button>
+
+                </nav>
+            </div>
+
+            <!-- ВЫЕЗЖАЮЩИЙ СПИСОК ДОКУМЕНТОВ -->
             <div id="folder-drawer" class="folder-drawer" hidden></div>
 
             <!-- НИЖНЯЯ ПАНЕЛЬ -->
             <footer class="archive-footer">
                 <span class="archive-mark">R.R. — CENTRAL ARCHIVE</span>
-                <button id="account-button">ЛИЧНЫЙ КАБИНЕТ</button>
+                <button id="account-button" type="button">ЛИЧНЫЙ КАБИНЕТ</button>
             </footer>
-        </section>
-
-        <!-- СТРАНИЦА РАЗДЕЛА -->
-        <section id="section-page" class="page" hidden>
-            <button class="back-button" id="back-home">← ВЕРНУТЬСЯ К УКАЗАТЕЛЮ</button>
-            <header class="section-heading">
-                <p class="eyebrow" id="section-number"></p>
-                <h2 id="section-title"></h2>
-            </header>
-            <nav id="document-list" class="document-list"></nav>
         </section>
 
         <!-- ПРОСМОТР ДОКУМЕНТА -->
         <section id="document-page" class="page" hidden>
-            <button class="back-button" id="back-section">← ВЕРНУТЬСЯ К РАЗДЕЛУ</button>
+            <button class="back-button" id="back-section" type="button">
+                ← ВЕРНУТЬСЯ К ПАПКЕ
+            </button>
+
             <article class="document-sheet">
                 <header class="document-heading">
                     <p class="eyebrow" id="document-category"></p>
@@ -91,14 +83,22 @@
 
         <!-- ЛИЧНЫЙ КАБИНЕТ -->
         <section id="account-page" class="page" hidden>
-            <button class="back-button" id="back-account">← ВЕРНУТЬСЯ К УКАЗАТЕЛЮ</button>
+            <button class="back-button" id="back-account" type="button">
+                ← ВЕРНУТЬСЯ К УКАЗАТЕЛЮ
+            </button>
+
             <header class="section-heading">
                 <p class="eyebrow">R.R. — PERSONAL FILE</p>
                 <h2>ЛИЧНЫЙ КАБИНЕТ</h2>
             </header>
-            <div id="account-content"></div>
+
+            <div class="account-placeholder">
+                <p>Личный кабинет пока находится в разработке.</p>
+            </div>
         </section>
+
     </main>
+
     <script src="script.js"></script>
 </body>
 </html>
