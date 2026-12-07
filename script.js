@@ -1,100 +1,270 @@
-// Демонстрационные тексты. Позже заменим их твоими документами.
+// Демонстрационные тексты. Позже их можно будет заменить настоящими материалами.
 const archiveSections = {
-"01":{title:"УСТАНОВЛЕННЫЙ ПОРЯДОК",documents:[
-{title:"Устав и правила",text:["Настоящий документ определяет общий порядок, действующий на территории государства, а также основные правила взаимодействия между гражданами и административными учреждениями.","Все положения настоящего раздела обязательны к ознакомлению. Дополнительные разъяснения публикуются уполномоченными ведомствами."]},
-{title:"Сведения о мире",text:["К 1923 году общественный уклад приобрёл устойчивую форму. Государственные учреждения ведут учёт населения, регулируют деятельность организаций и обеспечивают исполнение установленных норм.","Исторические сведения, географические особенности и общественные процессы собраны в настоящем справочном материале."]},
-{title:"Географический справочник",text:["Справочник содержит краткие сведения о регионах, административных центрах, транспортных путях и значимых населённых пунктах.","Информация предназначена для общего ознакомления и может дополняться по мере обновления архивных записей."]},
-{title:"Общие сведения о зверолюдском населении",text:["В данном документе собраны общие сведения о правовом положении, общественном статусе и повседневной жизни зверолюдского населения.","Материал объединён с разделом «Установленный порядок» и рассматривается как часть общего государственного справочника."]},
-{title:"Права и обязанности владельцев",text:["Документ описывает основные обязанности лиц, ответственных за содержание, регистрацию и благополучие подопечных.","Все регистрационные сведения должны быть представлены в установленной форме и своевременно обновляться."]}
-]},
-"02":{title:"ОБЩЕСТВЕННЫЕ ОРГАНИЗАЦИИ",documents:[
-{title:"Организация сопротивления",text:["Организация действует вне официальной административной структуры. Её внутреннее устройство, цели и методы работы известны лишь ограниченному кругу лиц.","Настоящая архивная запись содержит вводную справку. Подробные сведения доступны только при наличии соответствующего допуска."]}
-]},
-"03":{title:"УЧЁТ И РЕГИСТРАЦИЯ",documents:[
-{title:"Центральный реестр населения",text:["Центральный реестр предназначен для систематизированного хранения сведений о зарегистрированных жителях.","Каждая запись должна содержать необходимые идентификационные и административные данные. Изменения вносятся уполномоченными сотрудниками."]},
-{title:"Регистрационные заявления",text:["Заявления принимаются в письменной форме и передаются на рассмотрение соответствующего учреждения.","Неполные или некорректно заполненные документы могут быть возвращены заявителю для уточнения сведений."]},
-{title:"Установленные формы анкет",text:["Анкеты используются для сбора сведений, необходимых для регистрации и ведения личных дел.","Заполнять форму следует разборчиво, указывая только достоверную информацию."]}
-]},
-"04":{title:"СПРАВОЧНЫЙ ОТДЕЛ",documents:[
-{title:"Перечень доступных ролей и известные личности",text:["В данном перечне собраны сведения о доступных для участия ролях, а также краткие записи об известных личностях и значимых фигурах.","Список может обновляться администрацией проекта по мере развития сюжета и появления новых материалов."]}
-]},
-"05":{title:"АДМИНИСТРАТИВНОЕ УПРАВЛЕНИЕ",documents:[
-{title:"Сведения об администрации",text:["Административное управление отвечает за организацию работы архива, рассмотрение обращений и поддержание установленного порядка.","Вопросы, требующие официального решения, направляются ответственным представителям администрации."]},
-{title:"Порядок обращения",text:["Обращения принимаются через предусмотренные проектом каналы связи. В сообщении необходимо кратко изложить суть вопроса и приложить относящиеся к нему материалы.","Ответ предоставляется после рассмотрения обращения ответственным лицом."]}
-]}
+  "01": {
+    title: "УСТАНОВЛЕННЫЙ ПОРЯДОК",
+    documents: [
+      { title: "Устав и правила", paragraphs: ["Настоящий документ определяет общий порядок, действующий на территории государства, а также основные правила взаимодействия между гражданами и административными учреждениями.", "Все положения настоящего раздела обязательны к ознакомлению. Дополнительные разъяснения публикуются уполномоченными ведомствами."] },
+      { title: "Сведения о мире", paragraphs: ["К 1923 году общественный уклад приобрёл устойчивую форму. Государственные учреждения ведут учёт населения, регулируют деятельность организаций и обеспечивают исполнение установленных норм.", "Исторические сведения, географические особенности и общественные процессы собраны в настоящем справочном материале."] },
+      { title: "Географический справочник", paragraphs: ["Справочник содержит краткие сведения о регионах, административных центрах, транспортных путях и значимых населённых пунктах.", "Информация предназначена для общего ознакомления и может дополняться по мере обновления архивных записей."] },
+      { title: "Общие сведения о зверолюдском населении", paragraphs: ["В данном документе собраны общие сведения о правовом положении, общественном статусе и повседневной жизни зверолюдского населения.", "Материал объединён с разделом «Установленный порядок» и рассматривается как часть общего государственного справочника."] }
+    ]
+  },
+  "02": {
+    title: "ОБЩЕСТВЕННЫЕ ОРГАНИЗАЦИИ",
+    documents: [
+      { title: "Организация сопротивления", paragraphs: ["Организация действует вне официальной административной структуры. Её внутреннее устройство, цели и методы работы известны лишь ограниченному кругу лиц.", "Настоящая архивная запись содержит вводную справку. Подробные сведения доступны только при наличии соответствующего допуска."] },
+      { title: "Общественные объединения", paragraphs: ["В этом разделе собраны сведения об официально зарегистрированных объединениях, их назначении и порядке взаимодействия с государственными учреждениями."] }
+    ]
+  },
+  "03": {
+    title: "УЧЁТ И РЕГИСТРАЦИЯ",
+    documents: [
+      { title: "Центральный реестр населения", paragraphs: ["Центральный реестр предназначен для систематизированного хранения сведений о зарегистрированных жителях.", "Каждая запись должна содержать необходимые идентификационные и административные данные. Изменения вносятся уполномоченными сотрудниками."] },
+      { title: "Регистрационные заявления", paragraphs: ["Заявления принимаются в письменной форме и передаются на рассмотрение соответствующего учреждения.", "Неполные или некорректно заполненные документы могут быть возвращены заявителю для уточнения сведений."] },
+      { title: "Установленные формы анкет", paragraphs: ["Анкеты используются для сбора сведений, необходимых для регистрации и ведения личных дел.", "Заполнять форму следует разборчиво, указывая только достоверную информацию."] }
+    ]
+  },
+  "04": {
+    title: "СПРАВОЧНЫЙ ОТДЕЛ",
+    documents: [
+      { title: "Перечень доступных ролей и известные личности", paragraphs: ["В данном перечне собраны сведения о доступных для участия ролях, а также краткие записи об известных личностях и значимых фигурах.", "Список может обновляться администрацией проекта по мере развития сюжета и появления новых материалов."] },
+      { title: "Справочные материалы", paragraphs: ["Здесь размещаются дополнительные сведения, необходимые участникам для ориентации в мире проекта."] }
+    ]
+  },
+  "05": {
+    title: "АДМИНИСТРАТИВНОЕ УПРАВЛЕНИЕ",
+    documents: [
+      { title: "Сведения об администрации", paragraphs: ["Административное управление отвечает за организацию работы архива, рассмотрение обращений и поддержание установленного порядка.", "Вопросы, требующие официального решения, направляются ответственным представителям администрации."] },
+      { title: "Порядок обращения", paragraphs: ["Обращения принимаются через предусмотренные проектом каналы связи. В сообщении необходимо кратко изложить суть вопроса и приложить относящиеся к нему материалы.", "Ответ предоставляется после рассмотрения обращения ответственным лицом."] }
+    ]
+  }
 };
 
-const home=document.getElementById("home-page"), account=document.getElementById("account-page");
-const stack=document.getElementById("folder-stack"), drawer=document.getElementById("folder-drawer");
-const drawerTitle=document.getElementById("drawer-title"), docsBox=document.getElementById("drawer-documents");
-const article=document.getElementById("inline-document"), articleTitle=document.getElementById("inline-document-title");
-const articleText=document.getElementById("inline-document-text");
-const folderButtons=[...document.querySelectorAll(".file-spine")];
-let activeSection=null, activeDocButton=null;
+const stack = document.getElementById("folder-stack");
+const layers = [...stack.querySelectorAll(".folder-layer")];
+const homePage = document.getElementById("home-page");
+const accountPage = document.getElementById("account-page");
+let activeSection = null;
+let activeDocumentButton = null;
+let openShift = 0;
 
-function showPage(page){home.hidden=page!==home;account.hidden=page!==account;window.scrollTo({top:0,behavior:"smooth"});}
-
-function showDocument(item,button){
- if(activeDocButton)activeDocButton.classList.remove("selected");
- activeDocButton=button;button.classList.add("selected");
- articleTitle.textContent=item.title;articleText.replaceChildren();
- item.text.forEach(line=>{const p=document.createElement("p");p.textContent=line;articleText.appendChild(p);});
- article.hidden=false;
- requestAnimationFrame(()=>article.scrollIntoView({behavior:"smooth",block:"nearest"}));
+function showPage(page) {
+  homePage.hidden = page !== homePage;
+  accountPage.hidden = page !== accountPage;
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-function buildFolder(number){
- const section=archiveSections[number];drawerTitle.textContent=section.title;docsBox.replaceChildren();
- article.hidden=true;articleText.replaceChildren();activeDocButton=null;
- section.documents.forEach(item=>{
-  const b=document.createElement("button");b.type="button";b.className="document-link";
-  const name=document.createElement("span");name.textContent=item.title;
-  const plus=document.createElement("span");plus.className="arrow";plus.textContent="＋";
-  b.append(name,plus);
-  b.addEventListener("click",()=>{
-   if(activeDocButton===b&&!article.hidden){article.hidden=true;b.classList.remove("selected");plus.textContent="＋";activeDocButton=null;return;}
-   docsBox.querySelectorAll(".arrow").forEach(a=>a.textContent="＋");
-   plus.textContent="−";showDocument(item,b);
+function createParagraphs(container, paragraphs) {
+  paragraphs.forEach((line) => {
+    const p = document.createElement("p");
+    p.textContent = line;
+    container.appendChild(p);
   });
-  docsBox.appendChild(b);
- });
 }
 
-function openFolder(number){
- if(activeSection===number&&!drawer.hidden){closeFolder();return;}
- activeSection=number;drawer.dataset.section=number;buildFolder(number);drawer.hidden=false;
- folderButtons.forEach(b=>b.setAttribute("aria-expanded",String(b.dataset.section===number)));
- drawer.scrollIntoView({behavior:"smooth",block:"nearest"});
+function closeInlineDocument(content) {
+  const article = content.querySelector(".inline-document");
+  if (article) article.remove();
+  content.querySelectorAll(".document-link").forEach((button) => {
+    button.classList.remove("selected");
+    button.querySelector(".document-arrow").textContent = "＋";
+  });
+  activeDocumentButton = null;
 }
-function closeFolder(){drawer.hidden=true;activeSection=null;activeDocButton=null;folderButtons.forEach(b=>b.setAttribute("aria-expanded","false"));}
-document.getElementById("close-folder").addEventListener("click",closeFolder);
-document.getElementById("close-document").addEventListener("click",()=>{article.hidden=true;if(activeDocButton)activeDocButton.classList.remove("selected");activeDocButton=null;});
 
+function openInlineDocument(item, button, content) {
+  if (activeDocumentButton === button) {
+    closeInlineDocument(content);
+    updateExpansion();
+    return;
+  }
+  closeInlineDocument(content);
+  activeDocumentButton = button;
+  button.classList.add("selected");
+  button.querySelector(".document-arrow").textContent = "−";
 
-// Check PNG transparency so a transparent part of a front layer does not block a folder behind it.
-const layers=folderButtons.map(button=>{
- const img=button.querySelector("img"),canvas=document.createElement("canvas"),ctx=canvas.getContext("2d",{willReadFrequently:true});
- const layer={button,img,canvas,ctx,ready:false};
- const prepare=()=>{if(!img.naturalWidth)return;canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;ctx.drawImage(img,0,0);layer.ready=true;};
- if(img.complete)prepare();else img.addEventListener("load",prepare,{once:true});
- return layer;
+  const article = document.createElement("article");
+  article.className = "inline-document";
+  const top = document.createElement("div");
+  top.className = "inline-document-top";
+  const caption = document.createElement("span");
+  caption.textContent = "АРХИВНЫЙ ДОКУМЕНТ";
+  const close = document.createElement("button");
+  close.type = "button";
+  close.className = "inline-document-close";
+  close.setAttribute("aria-label", "Свернуть текст документа");
+  close.textContent = "×";
+  close.addEventListener("click", () => {
+    closeInlineDocument(content);
+    updateExpansion();
+  });
+  top.append(caption, close);
+  const title = document.createElement("h3");
+  title.textContent = item.title;
+  const text = document.createElement("div");
+  text.className = "inline-document-text";
+  createParagraphs(text, item.paragraphs);
+  article.append(top, title, text);
+  button.after(article);
+  updateExpansion();
+}
+
+function buildFolder(layer, number) {
+  const section = archiveSections[number];
+  const content = layer.querySelector(".folder-content");
+  content.replaceChildren();
+  content.hidden = false;
+
+  const header = document.createElement("header");
+  header.className = "folder-content-head";
+  const titleGroup = document.createElement("div");
+  const kicker = document.createElement("p");
+  kicker.className = "folder-content-kicker";
+  kicker.textContent = `СОДЕРЖАНИЕ · РАЗДЕЛ ${number}`;
+  const title = document.createElement("h2");
+  title.className = "folder-content-title";
+  title.textContent = section.title;
+  titleGroup.append(kicker, title);
+  const close = document.createElement("button");
+  close.type = "button";
+  close.className = "folder-close";
+  close.textContent = "СВЕРНУТЬ ×";
+  close.addEventListener("click", closeFolder);
+  header.append(titleGroup, close);
+
+  const documents = document.createElement("div");
+  documents.className = "folder-documents";
+  section.documents.forEach((item) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "document-link";
+    const name = document.createElement("span");
+    name.textContent = item.title;
+    const arrow = document.createElement("span");
+    arrow.className = "document-arrow";
+    arrow.textContent = "＋";
+    button.append(name, arrow);
+    button.addEventListener("click", () => openInlineDocument(item, button, content));
+    documents.appendChild(button);
+  });
+  content.append(header, documents);
+}
+
+function updateExpansion() {
+  if (!activeSection) return;
+  const layer = layers.find((item) => item.dataset.section === activeSection);
+  const content = layer.querySelector(".folder-content");
+  const width = stack.getBoundingClientRect().width;
+  const imageHeight = width * 1600 / 780;
+  const visibleBodySpace = imageHeight * .425;
+  const minimumShift = width * .58;
+  const requiredShift = Math.max(minimumShift, content.scrollHeight - visibleBodySpace + 42);
+  openShift = Math.round(requiredShift);
+  stack.style.setProperty("--open-shift", `${openShift}px`);
+}
+
+function openFolder(number) {
+  if (activeSection === number) {
+    closeFolder();
+    return;
+  }
+  layers.forEach((layer) => {
+    layer.classList.remove("is-open");
+    layer.querySelector(".folder-content").hidden = true;
+    layer.querySelector(".folder-hitarea").setAttribute("aria-expanded", "false");
+  });
+  activeSection = number;
+  stack.dataset.open = number;
+  const selected = layers.find((layer) => layer.dataset.section === number);
+  selected.classList.add("is-open");
+  selected.querySelector(".folder-hitarea").setAttribute("aria-expanded", "true");
+  buildFolder(selected, number);
+  updateExpansion();
+  requestAnimationFrame(() => {
+    const content = selected.querySelector(".folder-content");
+    const y = content.getBoundingClientRect().top + window.scrollY - 18;
+    window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+  });
+}
+
+function closeFolder() {
+  layers.forEach((layer) => {
+    layer.classList.remove("is-open");
+    layer.querySelector(".folder-content").hidden = true;
+    layer.querySelector(".folder-hitarea").setAttribute("aria-expanded", "false");
+  });
+  activeSection = null;
+  activeDocumentButton = null;
+  delete stack.dataset.open;
+  openShift = 0;
+  stack.style.setProperty("--open-shift", "0px");
+}
+
+// Проверяем прозрачность PNG: нажатие по прозрачной части верхней картинки
+// должно достать до папки, которая действительно видна под ней.
+const pixelLayers = layers.map((layer) => {
+  const img = layer.querySelector(".folder-art");
+  const canvas = document.createElement("canvas");
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
+  const item = { layer, img, canvas, ctx, ready: false };
+  const prepare = () => {
+    if (!img.naturalWidth || !img.naturalHeight) return;
+    canvas.width = img.naturalWidth;
+    canvas.height = img.naturalHeight;
+    ctx.drawImage(img, 0, 0);
+    item.ready = true;
+  };
+  if (img.complete) prepare();
+  else img.addEventListener("load", prepare, { once: true });
+  return item;
 });
-function getOffset(){return parseFloat(getComputedStyle(stack).getPropertyValue("--folder-offset"))||22;}
-function findFolder(x,y){
- const r=stack.getBoundingClientRect(),localX=x-r.left,localY=y-r.top,offset=getOffset();
- for(let i=layers.length-1;i>=0;i--){
-  const l=layers[i];if(!l.ready)continue;
-  const h=r.width*l.img.naturalHeight/l.img.naturalWidth, iy=localY-offset*i;
-  if(localX<0||localX>r.width||iy<0||iy>h)continue;
-  const px=Math.min(l.canvas.width-1,Math.max(0,Math.floor(localX/r.width*l.canvas.width)));
-  const py=Math.min(l.canvas.height-1,Math.max(0,Math.floor(iy/h*l.canvas.height)));
-  try{if(l.ctx.getImageData(px,py,1,1).data[3]>12)return l.button;}catch(e){console.warn(e);return null;}
- }
- return null;
-}
-stack.addEventListener("click",e=>{const b=findFolder(e.clientX,e.clientY);if(b)openFolder(b.dataset.section);});
-folderButtons.forEach(b=>b.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openFolder(b.dataset.section);}}));
 
-document.getElementById("account-button").addEventListener("click",()=>showPage(account));
-document.getElementById("back-account").addEventListener("click",()=>showPage(home));
-showPage(home);
+function folderAtPoint(clientX, clientY) {
+  const rect = stack.getBoundingClientRect();
+  const localX = clientX - rect.left;
+  const localY = clientY - rect.top;
+  const offset = parseFloat(getComputedStyle(stack).getPropertyValue("--folder-offset")) || 22;
+  const activeIndex = activeSection ? Number(activeSection) - 1 : -1;
+  for (let i = pixelLayers.length - 1; i >= 0; i--) {
+    const item = pixelLayers[i];
+    if (!item.ready) continue;
+    const shifted = activeIndex >= 0 && i > activeIndex ? openShift : 0;
+    const topOffset = offset * i + shifted;
+    const imageHeight = rect.width * item.img.naturalHeight / item.img.naturalWidth;
+    const y = localY - topOffset;
+    if (localX < 0 || localX > rect.width || y < 0 || y > imageHeight) continue;
+    const px = Math.min(item.canvas.width - 1, Math.max(0, Math.floor(localX / rect.width * item.canvas.width)));
+    const py = Math.min(item.canvas.height - 1, Math.max(0, Math.floor(y / imageHeight * item.canvas.height)));
+    try {
+      if (item.ctx.getImageData(px, py, 1, 1).data[3] > 12) return item.layer;
+    } catch (error) {
+      console.warn("Не удалось проверить прозрачность изображения:", error);
+      return null;
+    }
+  }
+  return null;
+}
+
+stack.addEventListener("click", (event) => {
+  if (event.target.closest(".folder-content")) return;
+  const layer = folderAtPoint(event.clientX, event.clientY);
+  if (layer) openFolder(layer.dataset.section);
+});
+
+layers.forEach((layer) => {
+  const button = layer.querySelector(".folder-hitarea");
+  button.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      openFolder(layer.dataset.section);
+    }
+  });
+});
+
+window.addEventListener("resize", () => {
+  if (activeSection) updateExpansion();
+});
+
+document.getElementById("account-button").addEventListener("click", () => showPage(accountPage));
+document.getElementById("back-account").addEventListener("click", () => showPage(homePage));
+showPage(homePage);
