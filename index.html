@@ -1,97 +1,44 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#E4DDCF">
-    <title>Renaissance Rising — Центральный архив</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-    <main class="app-shell">
-        <!-- ГЛАВНАЯ СТРАНИЦА -->
-        <section id="home-page" class="page active">
-            <header class="archive-heading">
-                <p class="eyebrow">RENAISSANCE RISING · 1923</p>
-                <h1>ЦЕНТРАЛЬНОЕ ИНФОРМАЦИОННОЕ УПРАВЛЕНИЕ</h1>
-                <p class="subtitle">Указатель ведомственных материалов</p>
-            </header>
-
-            <!-- ПЯТЬ АРХИВНЫХ РАЗДЕЛОВ -->
-            <nav class="file-index" aria-label="Архивные разделы">
-                <button class="file-spine tobacco" data-section="01" aria-label="Раздел 01: Установленный порядок" aria-expanded="false">
-                    <span class="file-tab">УСТАНОВЛЕННЫЙ ПОРЯДОК</span>
-                    <span class="file-number">01</span>
-                    <span class="file-code">#594638</span>
-                </button>
-
-                <button class="file-spine olive" data-section="02" aria-label="Раздел 02: Общественные организации" aria-expanded="false">
-                    <span class="file-tab">ОБЩЕСТВЕННЫЕ ОРГАНИЗАЦИИ</span>
-                    <span class="file-number">02</span>
-                    <span class="file-code">#555B48</span>
-                </button>
-
-                <button class="file-spine burgundy" data-section="03" aria-label="Раздел 03: Учёт и регистрация" aria-expanded="false">
-                    <span class="file-tab">УЧЁТ И РЕГИСТРАЦИЯ</span>
-                    <span class="file-number">03</span>
-                    <span class="file-code">#71383A</span>
-                </button>
-
-                <button class="file-spine paper" data-section="04" aria-label="Раздел 04: Справочный отдел" aria-expanded="false">
-                    <span class="file-tab">СПРАВОЧНЫЙ ОТДЕЛ</span>
-                    <span class="file-number">04</span>
-                    <span class="file-code">#B9AA8D</span>
-                </button>
-
-                <button class="file-spine graphite" data-section="05" aria-label="Раздел 05: Административное управление" aria-expanded="false">
-                    <span class="file-tab">АДМИНИСТРАТИВНОЕ УПРАВЛЕНИЕ</span>
-                    <span class="file-number">05</span>
-                    <span class="file-code">#292B2D</span>
-                </button>
-            </nav>
-
-            <!-- ВЫЕЗЖАЮЩАЯ ПАПКА С ДОКУМЕНТАМИ -->
-            <div id="folder-drawer" class="folder-drawer" hidden></div>
-
-            <!-- НИЖНЯЯ ПАНЕЛЬ -->
-            <footer class="archive-footer">
-                <span class="archive-mark">R.R. — CENTRAL ARCHIVE</span>
-                <button id="account-button">ЛИЧНЫЙ КАБИНЕТ</button>
-            </footer>
-        </section>
-
-        <!-- СТРАНИЦА РАЗДЕЛА (ОСТАВЛЕНА ДЛЯ СОВМЕСТИМОСТИ) -->
-        <section id="section-page" class="page" hidden>
-            <button class="back-button" id="back-home">← ВЕРНУТЬСЯ К УКАЗАТЕЛЮ</button>
-            <header class="section-heading">
-                <p class="eyebrow" id="section-number"></p>
-                <h2 id="section-title"></h2>
-            </header>
-            <nav id="document-list" class="document-list"></nav>
-        </section>
-
-        <!-- ПРОСМОТР ДОКУМЕНТА -->
-        <section id="document-page" class="page" hidden>
-            <button class="back-button" id="back-section">← ВЕРНУТЬСЯ К РАЗДЕЛУ</button>
-            <article class="document-sheet">
-                <header class="document-heading">
-                    <p class="eyebrow" id="document-category"></p>
-                    <h2 id="document-title"></h2>
-                </header>
-                <div id="document-content" class="document-content"></div>
-            </article>
-        </section>
-
-        <!-- ЛИЧНЫЙ КАБИНЕТ -->
-        <section id="account-page" class="page" hidden>
-            <button class="back-button" id="back-account">← ВЕРНУТЬСЯ К УКАЗАТЕЛЮ</button>
-            <header class="section-heading">
-                <p class="eyebrow">R.R. — PERSONAL FILE</p>
-                <h2>ЛИЧНЫЙ КАБИНЕТ</h2>
-            </header>
-            <div id="account-content"></div>
-        </section>
-    </main>
-    <script src="script.js"></script>
-</body>
-</html>
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#E4DDCF"><title>Renaissance Rising — Архив</title>
+<link rel="stylesheet" href="style.css"></head><body>
+<main>
+<section id="home-page">
+ <div class="archive-cover">
+  <header class="archive-heading">
+   <p class="eyebrow">RENAISSANCE RISING · 1923</p>
+   <h1>ЦЕНТРАЛЬНОЕ ИНФОРМАЦИОННОЕ УПРАВЛЕНИЕ</h1>
+   <p class="subtitle">Указатель ведомственных материалов</p>
+  </header>
+  <nav id="folder-stack" class="file-index" aria-label="Архивные разделы">
+   <button class="file-spine" data-section="01" type="button"><img src="images/Untitled33_20261204233040.png" alt=""></button>
+   <button class="file-spine" data-section="02" type="button"><img src="images/Untitled33_20261204233042.png" alt=""></button>
+   <button class="file-spine" data-section="03" type="button"><img src="images/Untitled33_20261204233044.png" alt=""></button>
+   <button class="file-spine" data-section="04" type="button"><img src="images/Untitled33_20261204233046.png" alt=""></button>
+   <button class="file-spine" data-section="05" type="button"><img src="images/Untitled33_20261204233049.png" alt=""></button>
+   <span class="folder-label label-01">УСТАНОВЛЕННЫЙ ПОРЯДОК</span>
+   <span class="folder-label label-02">ОБЩЕСТВЕННЫЕ ОРГАНИЗАЦИИ</span>
+   <span class="folder-label label-03">УЧЁТ И РЕГИСТРАЦИЯ</span>
+   <span class="folder-label label-04">СПРАВОЧНЫЙ ОТДЕЛ</span>
+   <span class="folder-label label-05">АДМИНИСТРАТИВНОЕ УПРАВЛЕНИЕ</span>
+  </nav>
+ </div>
+ <section id="folder-drawer" class="folder-drawer" hidden aria-live="polite">
+  <header class="drawer-heading"><div><p class="drawer-kicker">СОДЕРЖАНИЕ РАЗДЕЛА</p><h2 id="drawer-title"></h2></div>
+   <button id="close-folder" class="drawer-close" type="button">СВЕРНУТЬ ×</button></header>
+  <div id="drawer-documents" class="drawer-documents"></div>
+  <article id="inline-document" class="inline-document" hidden>
+   <div class="inline-document-heading"><span class="document-caption">АРХИВНЫЙ ДОКУМЕНТ</span>
+   <button id="close-document" class="close-document" type="button">×</button></div>
+   <h3 id="inline-document-title"></h3><div id="inline-document-text" class="inline-document-text"></div>
+  </article>
+ </section>
+ <footer class="archive-footer"><span>R.R. — CENTRAL ARCHIVE</span><button id="account-button">ЛИЧНЫЙ КАБИНЕТ</button></footer>
+</section>
+<section id="account-page" class="account-page" hidden>
+ <button id="back-account" class="back-button">← ВЕРНУТЬСЯ К УКАЗАТЕЛЮ</button>
+ <p class="eyebrow">R.R. — PERSONAL FILE</p><h2>ЛИЧНЫЙ КАБИНЕТ</h2>
+ <p class="account-placeholder">Личный кабинет пока находится в разработке.</p>
+</section>
+</main><script src="script.js"></script></body></html>
