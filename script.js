@@ -156,10 +156,16 @@ function updateExpansion() {
   const content = layer.querySelector(".folder-content");
   const width = stack.getBoundingClientRect().width;
   const imageHeight = width * 1600 / 780;
-  const visibleBodySpace = imageHeight * .425;
-  const minimumShift = width * .58;
-  const requiredShift = Math.max(minimumShift, content.scrollHeight - visibleBodySpace + 42);
-  openShift = Math.round(requiredShift);
+  const folderOffset = parseFloat(getComputedStyle(stack).getPropertyValue("--folder-offset")) || 24;
+
+  // Верх выступа следующей папки должен оказаться НИЖЕ всего содержимого
+  // открытой папки. Раньше сдвиг считался только по высоте текста и был мал.
+  const contentBottom = content.offsetTop + content.scrollHeight;
+  const nextFolderTabTop = imageHeight * 0.233 + folderOffset;
+  const safetyGap = Math.max(34, width * 0.045);
+  const requiredShift = Math.max(width * 0.48, contentBottom + safetyGap - nextFolderTabTop);
+
+  openShift = Math.ceil(requiredShift);
   stack.style.setProperty("--open-shift", `${openShift}px`);
 }
 
@@ -181,6 +187,7 @@ function openFolder(number) {
   buildFolder(selected, number);
   updateExpansion();
   requestAnimationFrame(() => {
+    updateExpansion();
     const content = selected.querySelector(".folder-content");
     const y = content.getBoundingClientRect().top + window.scrollY - 18;
     window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
@@ -264,6 +271,13 @@ layers.forEach((layer) => {
 window.addEventListener("resize", () => {
   if (activeSection) updateExpansion();
 });
+
+if ("ResizeObserver" in window) {
+  const activeContentObserver = new ResizeObserver(() => {
+    if (activeSection) updateExpansion();
+  });
+  layers.forEach((layer) => activeContentObserver.observe(layer.querySelector(".folder-content")));
+}
 
 document.getElementById("account-button").addEventListener("click", () => showPage(accountPage));
 document.getElementById("back-account").addEventListener("click", () => showPage(homePage));
