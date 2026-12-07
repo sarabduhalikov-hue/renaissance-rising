@@ -84,7 +84,8 @@ button { font: inherit; cursor: pointer; }
 .folder-label {
   position: absolute;
   z-index: 8;
-  top: 23.3%;
+  /* У каждой папки своя высота ярлычка в исходном PNG.
+     Поэтому подпись привязана к своему выступу, а не к общей линии. */
   transform: translate(-50%, -50%);
   font: 600 clamp(8px, 1.65vw, 13px)/1.2 Arial, sans-serif;
   letter-spacing: clamp(.5px, .16vw, 1.4px);
@@ -94,11 +95,11 @@ button { font: inherit; cursor: pointer; }
   color: #F0E8DC;
   text-shadow: 0 1px 2px #0005;
 }
-.label-01 { left: 26%; }
-.label-02 { left: 65%; }
-.label-03 { left: 51%; }
-.label-04 { left: 77%; color: #29231F; text-shadow: none; }
-.label-05 { left: 43%; }
+.label-01 { left: 26%; top: 37.7%; }
+.label-02 { left: 65%; top: 44.5%; }
+.label-03 { left: 51%; top: 52.4%; }
+.label-04 { left: 77%; top: 60.2%; color: #29231F; text-shadow: none; }
+.label-05 { left: 43%; top: 67.8%; }
 
 /* Контент находится ВНУТРИ цветного тела выбранной папки. */
 .folder-content {
