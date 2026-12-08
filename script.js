@@ -159,14 +159,14 @@ function updateExpansion() {
   const width = stack.getBoundingClientRect().width;
   const imageHeight = width * 1600 / 780;
   const folderOffset = parseFloat(getComputedStyle(stack).getPropertyValue("--folder-offset")) || 24;
-  const safetyGap = Math.max(34, width * 0.045);
+  const safetyGap = Math.max(20, width * 0.04);
 
   // Считаем нижнюю границу текста внутри выбранной папки.
   const contentBottom = content.offsetTop + content.scrollHeight;
 
   // У следующей папки выступ расположен на своей высоте, а не на общей
   // координате для всех слоёв. Поэтому её подпись и край не накрывают текст.
-  const tabPositions = [0.377, 0.445, 0.524, 0.602, 0.678];
+  const tabPositions = [575, 648, 743, 834, 915].map(y => y / 1600);
   const nextTabTop = layerIndex < 4
     ? folderOffset * (layerIndex + 1) + imageHeight * tabPositions[layerIndex + 1]
     : imageHeight;
