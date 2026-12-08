@@ -145,3 +145,10 @@ button { font: inherit; cursor: pointer; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
 
+
+
+/* FIX: опускаем содержимое разделов 04 и 05 ниже соответствующих выступов.
+   Остальные папки сохраняют исходное расположение. */
+.folder-layer[data-section="04"] .folder-content { top: 66.5%; }
+.folder-layer[data-section="05"] .folder-content { top: 74%; }
+
