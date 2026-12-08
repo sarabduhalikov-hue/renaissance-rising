@@ -31,7 +31,7 @@ button { font: inherit; cursor: pointer; }
   pointer-events: none;
 }
 .eyebrow { color: #756B60; font: 10px/1.8 Arial, sans-serif; letter-spacing: 3px; }
-.archive-heading h1 { max-width: 760px; margin: 25px 0 14px; font-size: clamp(23px, 4.5vw, 43px); font-weight: normal; line-height: 1.18; }
+.archive-heading h1 { color: #665E55 !important; opacity: 1; text-shadow: none; max-width: 760px; margin: 25px 0 14px; font-size: clamp(23px, 4.5vw, 43px); font-weight: normal; line-height: 1.18; }
 .subtitle { color: #665E55; font: 13px Arial, sans-serif; letter-spacing: 1px; }
 
 /* Пять PNG лежат друг над другом. Их прозрачные участки позволяют видеть выступы сзади. */
@@ -93,16 +93,16 @@ button { font: inherit; cursor: pointer; }
   color: #F0E8DC;
   text-shadow: 0 1px 2px #0005;
 }
-.label-01 { left: 26%; top: 37.7%; }
-.label-02 { left: 65%; top: 44.5%; }
-.label-03 { left: 51%; top: 52.4%; }
-.label-04 { left: 77%; top: 60.2%; color: #29231F; text-shadow: none; }
-.label-05 { left: 43%; top: 67.8%; }
+.label-01 { left: 26.35%; top: 37.50%; }
+.label-02 { left: 64.94%; top: 42.06%; }
+.label-03 { left: 52.50%; top: 47.97%; }
+.label-04 { left: 77.12%; top: 53.66%; color: #29231F; text-shadow: none; }
+.label-05 { left: 43.78%; top: 58.84%; }
 
 /* Контент находится ВНУТРИ цветного тела выбранной папки. */
 .folder-content {
-  position: absolute; z-index: 5; top: 57.5%; left: 0; width: 100%;
-  padding: 22px clamp(20px, 4.5vw, 38px) 35px;
+  position: absolute; z-index: 5; top: 40.7%; left: 0; width: 100%;
+  padding: 14px clamp(20px, 4.5vw, 38px) 35px;
   pointer-events: auto;
   animation: content-in 300ms ease both;
 }
@@ -140,15 +140,17 @@ button { font: inherit; cursor: pointer; }
   .folder-label { font-size: clamp(8px, 1.65vw, 11px); }
   .folder-content-head { gap: 10px; }
   .folder-close { font-size: 8px; }
-  .folder-content { top: 57.5%; padding-top: 17px; }
+  .folder-content { padding-top: 14px; }
   .archive-footer { align-items: flex-start; flex-direction: column; justify-content: center; min-height: 125px; padding: 25px 22px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
 
 
 
-/* FIX: опускаем содержимое разделов 04 и 05 ниже соответствующих выступов.
-   Остальные папки сохраняют исходное расположение. */
-.folder-layer[data-section="04"] .folder-content { top: 66.5%; }
-.folder-layer[data-section="05"] .folder-content { top: 74%; }
 
+/* Точные координаты рассчитаны по прозрачным PNG 780×1600. */
+.folder-layer[data-section="01"] .folder-content { top: 40.56%; }
+.folder-layer[data-section="02"] .folder-content { top: 45.13%; }
+.folder-layer[data-section="03"] .folder-content { top: 51.00%; }
+.folder-layer[data-section="04"] .folder-content { top: 56.69%; }
+.folder-layer[data-section="05"] .folder-content { top: 62.00%; }
