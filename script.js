@@ -175,8 +175,17 @@ function updateExpansion() {
 
   // Также оставляем место для текста ниже исходного края самой PNG.
   const neededForContent = contentBottom - imageHeight + safetyGap;
-  const neededForNextFolder = contentBottomInStack + safetyGap - nextTabTop;
-  openShift = Math.ceil(Math.max(width * 0.48, neededForContent, neededForNextFolder, 0));
+  const isLastFolder = layerIndex === layers.length - 1;
+
+const neededForNextFolder = isLastFolder
+  ? 0
+  : contentBottomInStack + safetyGap - nextTabTop;
+
+const minimumShift = isLastFolder ? 0 : width * 0.48;
+
+openShift = Math.ceil(
+  Math.max(minimumShift, neededForContent, neededForNextFolder, 0)
+);
   stack.style.setProperty("--open-shift", `${openShift}px`);
 }
 
