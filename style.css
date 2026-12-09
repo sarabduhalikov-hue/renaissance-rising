@@ -169,23 +169,22 @@ button { font: inherit; cursor: pointer; }
     position: relative;
 }
 
-.bottom-decoration {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 5;
-    pointer-events: none;
-    overflow: hidden;
+/* Декоративное изображение пятой папки */
+.folder-layer[data-section="05"] .folder-decoration {
+  position: absolute;
+  z-index: 4;
+  bottom: 3%;
+  right: 4%;
+  width: 65%;
+  height: 23%;
+  pointer-events: none;
 }
 
-.bottom-decoration img {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: auto;
-    display: block;
-    object-fit: contain;
+.folder-layer[data-section="05"] .folder-decoration img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  pointer-events: none;
 }
