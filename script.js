@@ -166,7 +166,7 @@ function updateExpansion() {
 
   // У следующей папки выступ расположен на своей высоте, а не на общей
   // координате для всех слоёв. Поэтому её подпись и край не накрывают текст.
-  const tabPositions = [575, 648, 743, 834, 915].map(y => y / 1600);
+  const tabPositions = [575, 648, 743, 834, 925].map(y => y / 1600);
   const nextTabTop = layerIndex < 4
     ? folderOffset * (layerIndex + 1) + imageHeight * tabPositions[layerIndex + 1]
     : imageHeight;
