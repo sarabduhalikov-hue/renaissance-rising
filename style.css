@@ -165,3 +165,31 @@ button { font: inherit; cursor: pointer; }
 .folder-layer[data-section="03"] .folder-content { top: 51.00%; }
 .folder-layer[data-section="04"] .folder-content { top: 62.80%; }
 .folder-layer[data-section="05"] .folder-content { top: 62.00%; }
+/* Нижняя декоративная иллюстрация */
+.bottom-decoration {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    margin: 20px auto 0;
+    padding: 0 15px 40px;
+
+    position: relative;
+    z-index: 1;
+
+    pointer-events: none;
+}
+
+.bottom-decoration img {
+    display: block;
+
+    width: min(100%, 650px);
+    height: auto;
+    max-height: 480px;
+
+    object-fit: contain;
+    object-position: center;
+
+    opacity: 0.9;
+}
