@@ -165,26 +165,3 @@ button { font: inherit; cursor: pointer; }
 .folder-layer[data-section="03"] .folder-content { top: 51.00%; }
 .folder-layer[data-section="04"] .folder-content { top: 62.80%; }
 .folder-layer[data-section="05"] .folder-content { top: 62.00%; }
-.file-index {
-    position: relative;
-}
-
-/* Декоративное изображение пятой папки */
-.folder-layer[data-section="05"] .folder-decoration {
-  position: absolute;
-  z-index: 4;
-  bottom: 3%;
-  right: 4%;
-  width: 65%;
-  height: 23%;
-  pointer-events: none;
-}
-
-.folder-layer[data-section="05"] .folder-decoration img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: center bottom;
-  pointer-events: none;
-}
