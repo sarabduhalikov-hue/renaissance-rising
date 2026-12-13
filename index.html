@@ -2,76 +2,39 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#E4DDCF">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#171514">
+  <meta name="description" content="Renaissance Rising — центральный архив, 1923">
   <title>Renaissance Rising — Центральный архив</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main class="app-shell">
-  <section id="home-page">
-    <div class="archive-cover">
-      <div class="archive-artwork" aria-hidden="true">
-        <img class="archive-city" src="images/Untitled35_Restored_20261213221607.png" alt="" draggable="false">
-        <img class="archive-statue" src="images/Untitled35_Restored_20261213184312.png" alt="" draggable="false">
-      </div>
-      <header class="archive-heading">
-        <p class="eyebrow">RENAISSANCE RISING · 1923</p>
-        <h1>ЦЕНТРАЛЬНОЕ ИНФОРМАЦИОННОЕ УПРАВЛЕНИЕ</h1>
-        <p class="subtitle">Указатель ведомственных материалов</p>
-      </header>
-
-      <nav id="folder-stack" class="file-index" aria-label="Архивные разделы">
-        <div class="folder-layer" data-section="01">
-          <img class="folder-art" src="images/Untitled33_20261209155715.png" alt="" draggable="false">
-          <button class="folder-hitarea" type="button" aria-label="Открыть: Установленный порядок" aria-expanded="false"></button>
-          <div class="folder-tail" aria-hidden="true"></div>
-          <div class="folder-content" hidden></div>
-          <span class="folder-label label-01">УСТАНОВЛЕННЫЙ ПОРЯДОК</span>
-        </div>
-        <div class="folder-layer" data-section="02">
-          <img class="folder-art" src="images/Untitled33_20261209155713.png" alt="" draggable="false">
-          <button class="folder-hitarea" type="button" aria-label="Открыть: Общественные организации" aria-expanded="false"></button>
-          <div class="folder-tail" aria-hidden="true"></div>
-          <div class="folder-content" hidden></div>
-          <span class="folder-label label-02">ОБЩЕСТВЕННЫЕ ОРГАНИЗАЦИИ</span>
-        </div>
-        <div class="folder-layer" data-section="03">
-          <img class="folder-art" src="images/Untitled33_20261209155711.png" alt="" draggable="false">
-          <button class="folder-hitarea" type="button" aria-label="Открыть: Учёт и регистрация" aria-expanded="false"></button>
-          <div class="folder-tail" aria-hidden="true"></div>
-          <div class="folder-content" hidden></div>
-          <span class="folder-label label-03">УЧЁТ И РЕГИСТРАЦИЯ</span>
-        </div>
-        <div class="folder-layer" data-section="04">
-          <img class="folder-art" src="images/Untitled33_20261209155709.png" alt="" draggable="false">
-          <button class="folder-hitarea" type="button" aria-label="Открыть: Справочный отдел" aria-expanded="false"></button>
-          <div class="folder-tail" aria-hidden="true"></div>
-          <div class="folder-content" hidden></div>
-          <span class="folder-label label-04">СПРАВОЧНЫЙ ОТДЕЛ</span>
-        </div>
-        <div class="folder-layer" data-section="05">
-          <img class="folder-art" src="images/Untitled33_20261209155707.png" alt="" draggable="false">
-          <img class="folder-texture-overlay" src="images/Untitled35_20261209183515.png" alt="" aria-hidden="true" draggable="false">
-          <button class="folder-hitarea" type="button" aria-label="Открыть: Административное управление" aria-expanded="false"></button>
-          <div class="folder-tail" aria-hidden="true"></div>
-          <div class="folder-content" hidden></div>
-          <span class="folder-label label-05">АДМИНИСТРАТИВНОЕ УПРАВЛЕНИЕ</span>
-        </div>
-
+  <section id="home-page" aria-label="Центральный архив Renaissance Rising">
+    <div class="archive-poster" id="archive-poster">
+      <img class="poster-art" src="images/archive-home-design.png" alt="Центральный архив Renaissance Rising: пять архивных папок и личный кабинет" draggable="false">
+      <nav class="poster-hotspots" aria-label="Архивные разделы">
+        <button class="hotspot folder-hotspot folder-01" type="button" data-section="01" aria-label="Открыть раздел 01: Установленный порядок"></button>
+        <button class="hotspot folder-hotspot folder-02" type="button" data-section="02" aria-label="Открыть раздел 02: Общественные организации"></button>
+        <button class="hotspot folder-hotspot folder-03" type="button" data-section="03" aria-label="Открыть раздел 03: Учёт и регистрация"></button>
+        <button class="hotspot folder-hotspot folder-04" type="button" data-section="04" aria-label="Открыть раздел 04: Справочный отдел"></button>
+        <button class="hotspot folder-hotspot folder-05" type="button" data-section="05" aria-label="Открыть раздел 05: Административное управление"></button>
+        <button class="hotspot account-hotspot" id="account-button" type="button" aria-label="Открыть личный кабинет"></button>
       </nav>
     </div>
-
-    <footer class="archive-footer">
-      <span class="footer-brand"><img src="images/Untitled35_20261213182021.png" alt="" aria-hidden="true">R.R. — CENTRAL ARCHIVE</span>
-      <button id="account-button" type="button">ЛИЧНЫЙ КАБИНЕТ</button>
-    </footer>
+    <section id="section-panel" class="section-panel" hidden aria-live="polite">
+      <div class="panel-topline"><span>R.R. — CENTRAL ARCHIVE</span><button id="close-section" type="button" class="panel-close">ЗАКРЫТЬ ×</button></div>
+      <p class="panel-kicker" id="section-kicker"></p>
+      <h1 id="section-title"></h1>
+      <div id="document-list" class="document-list"></div>
+      <article id="document-view" class="document-view" hidden></article>
+    </section>
   </section>
 
   <section id="account-page" class="account-page" hidden>
     <button id="back-account" class="back-button" type="button">← ВЕРНУТЬСЯ К УКАЗАТЕЛЮ</button>
-    <p class="eyebrow">R.R. — PERSONAL FILE</p>
-    <h2>ЛИЧНЫЙ КАБИНЕТ</h2>
+    <p class="account-eyebrow">R.R. — PERSONAL FILE</p>
+    <h1>ЛИЧНЫЙ КАБИНЕТ</h1>
     <p class="account-placeholder">Личный кабинет пока находится в разработке.</p>
   </section>
 </main>
