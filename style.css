@@ -28,6 +28,53 @@ button { font: inherit; cursor: pointer; }
   background-size: auto, auto, auto, 180px 180px;
   background-repeat: no-repeat, no-repeat, no-repeat, repeat;
 }
+
+/* Иллюстрации Renaissance Rising: город и Статуя Свободы — фоновые слои. */
+.archive-artwork {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.archive-city {
+  position: absolute;
+  left: 0;
+  bottom: 2%;
+  width: 100%;
+  height: auto;
+  opacity: .92;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.archive-statue {
+  position: absolute;
+  right: -13%;
+  bottom: 0;
+  width: min(82%, 720px);
+  height: auto;
+  opacity: .14;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.archive-heading, .file-index { position: relative; }
+.archive-heading { z-index: 20; }
+.file-index { z-index: 1; }
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+}
+.footer-brand img {
+  display: block;
+  width: 34px;
+  height: 40px;
+  object-fit: contain;
+  opacity: .9;
+}
+
 .archive-heading {
   position: absolute; z-index: 20; top: 0; left: 0; width: 100%;
   height: calc(min(100vw, 900px) * .51);
