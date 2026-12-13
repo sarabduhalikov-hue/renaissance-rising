@@ -24,42 +24,112 @@ const archiveSections = {
   ]}
 };
 
-const homePage=document.getElementById('home-page');
-const accountPage=document.getElementById('account-page');
-const sectionPanel=document.getElementById('section-panel');
-const sectionTitle=document.getElementById('section-title');
-const sectionKicker=document.getElementById('section-kicker');
-const documentList=document.getElementById('document-list');
-const documentView=document.getElementById('document-view');
-function showPage(page){homePage.hidden=page!==homePage;accountPage.hidden=page!==accountPage;window.scrollTo({top:0,behavior:'smooth'});}
-function closeDocument(){documentView.hidden=true;documentView.replaceChildren();documentList.querySelectorAll('.document-link').forEach(b=>b.setAttribute('aria-expanded','false'));}
-function openSection(number){
- const section=archiveSections[number];
- if(!section)return;
- sectionKicker.textContent=`АРХИВНЫЙ УКАЗАТЕЛЬ · РАЗДЕЛ ${number}`;
- sectionTitle.textContent=section.title;
- documentList.replaceChildren();closeDocument();
- section.documents.forEach(item=>{
-  const button=document.createElement('button');button.type='button';button.className='document-link';button.setAttribute('aria-expanded','false');
-  const name=document.createElement('span');name.textContent=item.title;
-  const arrow=document.createElement('span');arrow.className='arrow';arrow.textContent='＋';button.append(name,arrow);
-  button.addEventListener('click',()=>{
-   const wasOpen=button.getAttribute('aria-expanded')==='true';closeDocument();
-   if(wasOpen)return;
-   button.setAttribute('aria-expanded','true');arrow.textContent='−';
-   const label=document.createElement('p');label.className='doc-label';label.textContent='АРХИВНЫЙ ДОКУМЕНТ';
-   const title=document.createElement('h2');title.textContent=item.title;
-   documentView.append(label,title);
-   item.paragraphs.forEach(line=>{const p=document.createElement('p');p.textContent=line;documentView.append(p);});
-   documentView.hidden=false;
-   documentView.scrollIntoView({behavior:'smooth',block:'nearest'});
-  });
-  documentList.append(button);
- });
- sectionPanel.hidden=false;
- sectionPanel.scrollIntoView({behavior:'smooth',block:'start'});
+const homePage = document.getElementById('home-page');
+const accountPage = document.getElementById('account-page');
+const sectionPanel = document.getElementById('section-panel');
+const sectionTitle = document.getElementById('section-title');
+const sectionKicker = document.getElementById('section-kicker');
+const documentList = document.getElementById('document-list');
+const documentView = document.getElementById('document-view');
+const menuButton = document.getElementById('menu-button');
+const menuPanel = document.getElementById('menu-panel');
+
+function showPage(page) {
+  homePage.hidden = page !== homePage;
+  accountPage.hidden = page !== accountPage;
+  menuPanel.hidden = true;
+  menuButton.setAttribute('aria-expanded', 'false');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
-document.querySelectorAll('.folder-hotspot').forEach(button=>button.addEventListener('click',()=>openSection(button.dataset.section)));
-document.getElementById('close-section').addEventListener('click',()=>{sectionPanel.hidden=true;document.getElementById('archive-poster').scrollIntoView({behavior:'smooth',block:'start'});});
-document.getElementById('account-button').addEventListener('click',()=>showPage(accountPage));
-document.getElementById('back-account').addEventListener('click',()=>showPage(homePage));
+
+function closeDocument() {
+  documentView.hidden = true;
+  documentView.replaceChildren();
+  documentList.querySelectorAll('.document-link').forEach(button => {
+    button.setAttribute('aria-expanded', 'false');
+    const arrow = button.querySelector('.arrow');
+    if (arrow) arrow.textContent = '＋';
+  });
+}
+
+function openSection(number) {
+  const section = archiveSections[number];
+  if (!section) return;
+  sectionKicker.textContent = `АРХИВНЫЙ УКАЗАТЕЛЬ · РАЗДЕЛ ${number}`;
+  sectionTitle.textContent = section.title;
+  documentList.replaceChildren();
+  closeDocument();
+
+  section.documents.forEach(item => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'document-link';
+    button.setAttribute('aria-expanded', 'false');
+    const name = document.createElement('span');
+    name.textContent = item.title;
+    const arrow = document.createElement('span');
+    arrow.className = 'arrow';
+    arrow.textContent = '＋';
+    button.append(name, arrow);
+
+    button.addEventListener('click', () => {
+      const wasOpen = button.getAttribute('aria-expanded') === 'true';
+      closeDocument();
+      if (wasOpen) return;
+      button.setAttribute('aria-expanded', 'true');
+      arrow.textContent = '−';
+      const label = document.createElement('p');
+      label.className = 'doc-label';
+      label.textContent = 'АРХИВНЫЙ ДОКУМЕНТ';
+      const title = document.createElement('h2');
+      title.textContent = item.title;
+      documentView.append(label, title);
+      item.paragraphs.forEach(line => {
+        const paragraph = document.createElement('p');
+        paragraph.textContent = line;
+        documentView.append(paragraph);
+      });
+      documentView.hidden = false;
+      documentView.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+    documentList.append(button);
+  });
+
+  sectionPanel.hidden = false;
+  sectionPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+document.querySelectorAll('.folder-hotspot').forEach(button => {
+  button.addEventListener('click', () => openSection(button.dataset.section));
+});
+
+document.getElementById('close-section').addEventListener('click', () => {
+  sectionPanel.hidden = true;
+  document.getElementById('folder-stage').scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+
+document.getElementById('account-button').addEventListener('click', () => showPage(accountPage));
+document.getElementById('back-account').addEventListener('click', () => showPage(homePage));
+
+menuButton.addEventListener('click', () => {
+  const willOpen = menuPanel.hidden;
+  menuPanel.hidden = !willOpen;
+  menuButton.setAttribute('aria-expanded', String(willOpen));
+});
+
+menuPanel.querySelectorAll('[data-jump]').forEach(button => {
+  button.addEventListener('click', () => {
+    const target = button.dataset.jump;
+    menuPanel.hidden = true;
+    menuButton.setAttribute('aria-expanded', 'false');
+    if (target === 'account') showPage(accountPage);
+    else openSection(target);
+  });
+});
+
+document.addEventListener('click', event => {
+  if (!menuPanel.hidden && !event.target.closest('.menu-panel') && !event.target.closest('.menu-button')) {
+    menuPanel.hidden = true;
+    menuButton.setAttribute('aria-expanded', 'false');
+  }
+});
