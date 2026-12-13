@@ -3,12 +3,12 @@
 :root {
   color-scheme: dark;
   --ink: #171514;
-  --paper: #d2c6ad;
-  --cream: #cfc2a8;
-  --line: rgba(207,194,168,.38);
+  --cream: #d3c5a8;
+  --paper: #cbb997;
+  --line: rgba(207, 194, 168, .48);
   --page-width: 780px;
-  --folder-step: clamp(64px, 20vw, 156px);
 }
+
 * { box-sizing: border-box; margin: 0; padding: 0; }
 [hidden] { display: none !important; }
 html { min-height: 100%; background: #100f0e; scroll-behavior: smooth; }
@@ -34,84 +34,100 @@ button { font: inherit; cursor: pointer; }
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: linear-gradient(180deg, #171514 0%, #191614 48%, #171514 100%);
+  min-height: 100vh;
+  background:
+    linear-gradient(180deg, rgba(18, 16, 15, .28), rgba(18, 16, 15, .08) 42%, rgba(18, 16, 15, .32)),
+    url("images/Untitled35_20261213182021.png") center top / 100% auto repeat-y,
+    #171514;
 }
 .composition::before {
   content: "";
   position: absolute;
   z-index: 0;
   inset: 0;
-  background: url("images/paper-texture.png") center top / 100% auto repeat-y;
-  opacity: .18;
-  mix-blend-mode: screen;
+  background:
+    linear-gradient(132deg, transparent 0 82%, rgba(92, 30, 26, .28) 82.2% 86%, transparent 86.2%),
+    linear-gradient(315deg, transparent 0 93%, rgba(96, 39, 30, .18) 93.2% 96%, transparent 96.2%);
   pointer-events: none;
 }
 
-/* Шапка: эмблема небольшая, городская панорама находится справа. */
+/* Шапка: эмблема слева, городская панорама — справа. */
 .masthead {
   position: relative;
   z-index: 3;
-  height: clamp(190px, 43vw, 310px);
-  max-height: 310px;
-  padding: clamp(25px, 5.5vw, 44px) clamp(22px, 5vw, 48px) 0;
+  height: clamp(132px, 37vw, 292px);
+  max-height: 292px;
+  padding: clamp(20px, 5.5vw, 43px) clamp(20px, 5.5vw, 46px) 0;
   overflow: hidden;
-  background: linear-gradient(115deg, #100f0e 0%, #171514 48%, #17151455 100%);
+  background: linear-gradient(115deg, #100f0e 0%, #171514 47%, #17151455 100%);
+}
+.masthead::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: -45%;
+  right: 22%;
+  width: 19%;
+  height: 190%;
+  transform: rotate(37deg);
+  background: linear-gradient(90deg, transparent, rgba(90, 28, 26, .8), rgba(57, 22, 20, .65));
+  pointer-events: none;
 }
 .brand-lockup {
   position: relative;
   z-index: 4;
   display: flex;
   align-items: center;
-  gap: clamp(13px, 3vw, 25px);
+  gap: clamp(12px, 3vw, 24px);
   width: max-content;
-  max-width: 74%;
+  max-width: 76%;
 }
 .brand-emblem {
   display: block;
-  width: clamp(78px, 17vw, 128px);
-  height: clamp(82px, 19vw, 145px);
+  width: clamp(70px, 18vw, 136px);
+  height: clamp(72px, 19vw, 143px);
   object-fit: contain;
   filter: drop-shadow(0 2px 5px #0009);
 }
 .brand-divider {
-  width: 1px;
-  height: clamp(70px, 13vw, 104px);
-  background: rgba(207,194,168,.68);
+  flex: 0 0 1px;
+  height: clamp(70px, 19vw, 112px);
+  background: rgba(207, 194, 168, .68);
 }
 .brand-name {
   color: #d0c1a3;
-  font: 400 clamp(13px, 2.7vw, 21px)/1.25 'Cormorant Garamond', Georgia, serif;
-  letter-spacing: .17em;
+  font: 400 clamp(13px, 3.2vw, 21px)/1.2 'Cormorant Garamond', Georgia, serif;
+  letter-spacing: .16em;
 }
 .city-art {
   position: absolute;
-  z-index: 1;
-  right: -3%;
-  top: 0;
+  z-index: 2;
+  right: -8%;
+  bottom: -18%;
   width: 76%;
-  height: 100%;
+  height: 116%;
   object-fit: contain;
-  object-position: right center;
-  opacity: .86;
+  object-position: right bottom;
+  opacity: .82;
   pointer-events: none;
   mix-blend-mode: screen;
 }
 .masthead::after {
   content: "";
   position: absolute;
-  z-index: 2;
+  z-index: 3;
   inset: 0;
-  background: linear-gradient(90deg, #171514 0%, #171514 25%, #17151488 54%, transparent 100%);
+  background: linear-gradient(90deg, #171514 0%, #171514 19%, #171514aa 43%, transparent 76%);
   pointer-events: none;
 }
 .menu-button {
   position: absolute;
   z-index: 8;
-  right: clamp(20px, 5vw, 45px);
-  top: clamp(28px, 5.5vw, 48px);
-  width: 48px;
-  height: 43px;
-  padding: 4px 0;
+  right: clamp(18px, 4.5vw, 36px);
+  top: clamp(24px, 5vw, 39px);
+  width: clamp(30px, 8vw, 58px);
+  height: clamp(24px, 6vw, 42px);
+  padding: 2px 0;
   border: 0;
   background: transparent;
   display: flex;
@@ -121,7 +137,7 @@ button { font: inherit; cursor: pointer; }
 .menu-button span {
   display: block;
   width: 100%;
-  height: 5px;
+  height: clamp(3px, .8vw, 6px);
   border-radius: 1px;
   background: #d2c6ad;
   box-shadow: 0 1px 4px #0008;
@@ -139,113 +155,148 @@ button { font: inherit; cursor: pointer; }
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 17px;
-  height: 17px;
+  width: clamp(12px, 3.5vw, 22px);
+  height: clamp(12px, 3.5vw, 22px);
   transform: translate(-50%, -50%) rotate(45deg);
   background: #c4ad89;
   clip-path: polygon(50% 0,100% 50%,50% 100%,0 50%);
 }
 
-/* Папки — пять отдельных PNG с одинаковым холстом.
-   Смещение каждого следующего слоя формирует видимые выступающие края. */
+/* Папки архива. Каждая карточка — отдельная кнопка, без наложения больших холстов. */
 .folder-stage {
   position: relative;
   z-index: 2;
-  height: clamp(820px, 210vw, 1640px);
-  overflow: visible;
+  padding: 1px clamp(7px, 2vw, 16px) 0;
 }
 .folder-stack {
-  position: absolute;
-  left: 0;
-  top: -36%;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(7px, 1.8vw, 14px);
   width: 100%;
-  aspect-ratio: 780 / 1600;
-  isolation: isolate;
 }
-.folder-art {
-  position: absolute;
-  inset: 0 auto auto 0;
-  display: block;
-  width: 100%;
-  height: auto;
-  user-select: none;
-  pointer-events: none;
-  -webkit-user-drag: none;
-}
-.folder-01 { z-index: 1; transform: translateY(0); }
-.folder-02 { z-index: 2; transform: translateY(var(--folder-step)); }
-.folder-03 { z-index: 3; transform: translateY(calc(var(--folder-step) * 2)); }
-.folder-04 { z-index: 4; transform: translateY(calc(var(--folder-step) * 3)); }
-.folder-05 { z-index: 5; transform: translateY(calc(var(--folder-step) * 4)); }
-
-.statue-art {
-  position: absolute;
-  z-index: 7;
-  right: -8%;
-  bottom: -1%;
-  width: 58%;
-  height: auto;
-  opacity: .42;
-  filter: sepia(.28) brightness(.78);
-  pointer-events: none;
-  -webkit-user-drag: none;
-}
-.folder-hotspots { position: absolute; z-index: 10; inset: 0; pointer-events: none; }
 .folder-hotspot {
-  position: absolute;
-  left: 5%;
-  width: 90%;
+  position: relative;
+  isolation: isolate;
   display: flex;
   align-items: center;
-  gap: clamp(13px, 3vw, 25px);
-  padding: 0 clamp(20px, 5vw, 42px);
-  border: 0;
-  border-radius: 8px;
-  background: transparent;
+  gap: clamp(12px, 3vw, 25px);
+  width: 100%;
+  min-height: clamp(74px, 21vw, 160px);
+  padding: clamp(12px, 3vw, 25px) clamp(20px, 7vw, 54px);
+  overflow: hidden;
+  border: 1px solid rgba(211, 194, 163, .7);
   color: #d5c8ad;
   text-align: left;
-  pointer-events: auto;
   -webkit-tap-highlight-color: transparent;
+  filter: drop-shadow(0 7px 7px rgba(0, 0, 0, .55));
+  clip-path: polygon(0 11%, 2.5% 6%, 5.5% 6%, 8% 0, 51% 0, 55% 7%, 94% 7%, 97% 11%, 100% 19%, 100% 100%, 0 100%);
+}
+.folder-hotspot::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  opacity: .2;
+  background:
+    linear-gradient(110deg, rgba(255,255,255,.10), transparent 45%),
+    url("images/Untitled35_20261213182021.png") center / cover;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+.folder-hotspot::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  right: 8%;
+  width: 9%;
+  height: 11%;
+  transform: skewX(-18deg) rotate(-2deg);
+  background: linear-gradient(90deg, rgba(217, 204, 178, .23), rgba(217, 204, 178, .62), rgba(70, 54, 43, .35));
+  box-shadow: 0 1px 4px #0007;
+  pointer-events: none;
 }
 .folder-hotspot:focus-visible {
   outline: 2px solid #ead8b5;
   outline-offset: -5px;
-  background: #ead8b51a;
 }
-.folder-hit-01 { top: 39%; height: 8%; }
-.folder-hit-02 { top: 54%; height: 8%; }
-.folder-hit-03 { top: 69%; height: 8%; }
-.folder-hit-04 { top: 84%; height: 8%; }
-.folder-hit-05 { top: 104%; height: 23%; align-items: flex-start; padding-top: 4%; }
+.folder-hit-01 {
+  min-height: clamp(84px, 24vw, 170px);
+  background: linear-gradient(120deg, #522922 0%, #3c1918 45%, #291514 100%);
+  box-shadow: inset 0 0 0 2px rgba(201, 174, 139, .34), inset 0 0 22px rgba(0,0,0,.48);
+}
+.folder-hit-02 {
+  background: linear-gradient(120deg, #353538 0%, #242427 56%, #19191b 100%);
+  border-color: rgba(167, 163, 151, .55);
+  box-shadow: inset 0 0 0 2px rgba(181, 178, 168, .18), inset 0 0 24px rgba(0,0,0,.5);
+}
+.folder-hit-03 {
+  background: linear-gradient(120deg, #c8b99b 0%, #aa997b 54%, #8f8068 100%);
+  border-color: rgba(231, 216, 187, .85);
+  color: #251d17;
+  box-shadow: inset 0 0 0 2px rgba(75, 56, 39, .22), inset 0 0 24px rgba(70, 48, 30, .22);
+}
+.folder-hit-04 {
+  background: linear-gradient(120deg, #513b2e 0%, #382a22 52%, #251e1a 100%);
+  border-color: rgba(196, 174, 143, .6);
+  box-shadow: inset 0 0 0 2px rgba(201, 174, 139, .18), inset 0 0 24px rgba(0,0,0,.45);
+}
+.folder-hit-05 {
+  min-height: clamp(185px, 52vw, 382px);
+  align-items: flex-start;
+  padding-top: clamp(25px, 6vw, 46px);
+  background: linear-gradient(135deg, #39302a 0%, #211e1c 58%, #171514 100%);
+  border-color: rgba(196, 174, 143, .66);
+  box-shadow: inset 0 0 0 2px rgba(201, 174, 139, .19), inset 0 0 32px rgba(0,0,0,.62);
+}
 .folder-symbol {
-  flex: 0 0 clamp(48px, 12vw, 88px);
+  position: relative;
+  z-index: 3;
+  flex: 0 0 clamp(42px, 15vw, 105px);
   display: grid;
   place-items: center;
-  height: 72%;
-  border-right: 1px solid rgba(211,194,163,.5);
-  padding-right: clamp(10px, 2vw, 18px);
+  min-height: clamp(48px, 15vw, 86px);
+  border-right: 1px solid rgba(211, 194, 163, .62);
+  padding-right: clamp(8px, 2vw, 18px);
   color: #c7b18d;
-  font: 400 clamp(29px, 7vw, 53px)/1 Georgia, serif;
+  font: 400 clamp(30px, 8vw, 63px)/1 Georgia, serif;
   text-shadow: 0 2px 5px #0009;
 }
 .folder-hit-03 .folder-symbol,
-.folder-hit-04 .folder-symbol { color: #4b2d20; text-shadow: 0 1px 2px #d4c2a5aa; }
+.folder-hit-03 .folder-arrow { color: #30251c; text-shadow: 0 1px 1px #e3d4b8aa; }
+.folder-hit-04 .folder-symbol { color: #c2a985; }
 .folder-title {
+  position: relative;
+  z-index: 4;
   flex: 1;
   color: #d7c9ad;
-  font: 500 clamp(14px, 2.8vw, 21px)/1.15 'Cormorant Garamond', Georgia, serif;
-  letter-spacing: .12em;
+  font: 500 clamp(13px, 3.4vw, 21px)/1.12 'Cormorant Garamond', Georgia, serif;
+  letter-spacing: .105em;
   text-shadow: 0 2px 5px #000b;
 }
-.folder-hit-03 .folder-title { color: #211915; text-shadow: 0 1px 1px #e3d4b8aa; }
-.folder-hit-04 .folder-title { color: #e1d0b2; }
+.folder-hit-03 .folder-title { color: #241b15; text-shadow: 0 1px 1px #e3d4b8aa; }
 .folder-arrow {
+  position: relative;
+  z-index: 4;
   flex: 0 0 auto;
   color: #d0bd9c;
-  font: 400 clamp(30px, 6vw, 43px)/1 Georgia, serif;
+  font: 400 clamp(27px, 7vw, 46px)/1 Georgia, serif;
   text-shadow: 0 2px 5px #0009;
 }
-.folder-hit-03 .folder-arrow { color: #241b16; text-shadow: none; }
+.statue-art {
+  position: absolute;
+  z-index: 1;
+  right: -13%;
+  bottom: -26%;
+  width: 69%;
+  height: 100%;
+  object-fit: contain;
+  object-position: right bottom;
+  opacity: .43;
+  filter: sepia(.28) brightness(.76);
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
 .sr-only {
   position: absolute;
   width: 1px;
@@ -262,18 +313,18 @@ button { font: inherit; cursor: pointer; }
 .archive-footer {
   position: relative;
   z-index: 12;
-  margin-top: -1px;
-  padding: 24px clamp(20px, 5vw, 44px) 58px;
-  background: linear-gradient(180deg, #17151400, #171514 16%);
+  margin-top: 0;
+  padding: clamp(10px, 3vw, 24px) clamp(18px, 5vw, 42px) clamp(18px, 5vw, 38px);
+  background: linear-gradient(180deg, rgba(23,21,20,.18), #171514 18%);
   text-align: center;
 }
 .footer-title {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(12px, 3vw, 24px);
+  gap: clamp(10px, 3vw, 22px);
   color: #b9aa8e;
-  font: 11px Arial, sans-serif;
+  font: clamp(9px, 2.1vw, 12px) Arial, sans-serif;
   letter-spacing: .27em;
   white-space: nowrap;
 }
@@ -289,23 +340,23 @@ button { font: inherit; cursor: pointer; }
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 24px;
-  width: min(72%, 420px);
-  min-height: 66px;
-  margin: 27px auto 0;
+  gap: clamp(14px, 5vw, 26px);
+  width: min(72%, 430px);
+  min-height: clamp(34px, 10vw, 66px);
+  margin: clamp(10px, 3vw, 22px) auto 0;
   border: 1px solid #987b59;
   background: linear-gradient(110deg, #2a1715, #3b1c19 50%, #251614);
   color: #d1c1a4;
-  font: 12px Arial, sans-serif;
+  font: clamp(9px, 2.2vw, 12px) Arial, sans-serif;
   letter-spacing: .2em;
-  box-shadow: inset 0 0 0 4px #171514, inset 0 0 0 5px #8b7055, 0 5px 18px #0007;
+  box-shadow: inset 0 0 0 3px #171514, inset 0 0 0 4px #8b7055, 0 5px 18px #0007;
 }
-.account-button b { color: #c7b18d; font: 30px/1 Georgia, serif; font-weight: 400; }
+.account-button b { color: #c7b18d; font: 28px/1 Georgia, serif; font-weight: 400; }
 .footer-sun {
   position: relative;
   width: 170px;
-  height: 34px;
-  margin: 34px auto 0;
+  height: clamp(17px, 5vw, 34px);
+  margin: clamp(12px, 3.5vw, 28px) auto 0;
   border-bottom: 1px solid #8e7858;
 }
 .footer-sun::before {
@@ -418,7 +469,7 @@ button { font: inherit; cursor: pointer; }
 .menu-panel {
   position: absolute;
   z-index: 30;
-  top: 100px;
+  top: clamp(75px, 20vw, 120px);
   right: 18px;
   width: min(330px, calc(100% - 36px));
   padding: 10px 18px;
@@ -445,9 +496,16 @@ button { font: inherit; cursor: pointer; }
   to { opacity: 1; transform: translateY(0); }
 }
 @media (min-width: 781px) {
-  .folder-stage { height: 1640px; }
-  .folder-stack { top: -36%; }
-  .folder-hotspot { left: 5%; width: 90%; }
+  .masthead { height: 292px; }
+  .folder-hotspot { min-height: 166px; }
+  .folder-hit-05 { min-height: 382px; }
+}
+@media (max-width: 380px) {
+  .brand-lockup { gap: 10px; max-width: 74%; }
+  .brand-name { font-size: 12px; letter-spacing: .13em; }
+  .folder-hotspot { padding-left: 16px; padding-right: 20px; gap: 10px; }
+  .folder-symbol { flex-basis: 42px; padding-right: 8px; }
+  .folder-title { font-size: 12px; letter-spacing: .07em; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; scroll-behavior: auto !important; }
